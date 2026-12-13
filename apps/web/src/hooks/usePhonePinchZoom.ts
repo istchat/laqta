@@ -9,6 +9,19 @@ import { useTimelineStore, ZOOM_PRESETS } from "../stores/timeline-store";
  * turn it into timeline zoom around the pinch midpoint, and stop the page from
  * zooming while two fingers are down. One finger keeps scrolling and dragging.
  */
+function scrollableInside(root: HTMLElement | null): HTMLElement | null {
+  if (!root) return null;
+  let best: HTMLElement | null = null;
+  let widest = 0;
+  root.querySelectorAll<HTMLElement>("*").forEach((node) => {
+    if (node.scrollWidth > node.clientWidth + 1 && node.scrollWidth > widest) {
+      widest = node.scrollWidth;
+      best = node;
+    }
+  });
+  return best;
+}
+
 export function usePhonePinchZoom(
   target: React.RefObject<HTMLElement | null>,
   enabled: boolean,
@@ -56,7 +69,7 @@ export function usePhonePinchZoom(
       pinchRef.current = {
         distance: distanceBetween(event.touches),
         pixelsPerSecond,
-        scrollLeft: element.scrollLeft,
+        scrollLeft: scrollableInside(element)?.scrollLeft ?? 0,
         midX,
       };
     };
@@ -82,7 +95,7 @@ export function usePhonePinchZoom(
       // Keep the moment under the fingers in place: the time at the midpoint
       // before the zoom stays at the midpoint after it.
       const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
-      const scroller = target.current;
+      const scroller = scrollableInside(target.current);
       if (scroller) scroller.scrollLeft = timeAtMid * next - pinch.midX;
     };
 
