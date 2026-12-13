@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { TitleEngine } from "./title-engine";
+import { TitleEngine, getCaptionWrapWidth } from "./title-engine";
 
 describe("cached text measurements", () => {
   afterEach(() => { vi.unstubAllGlobals(); });
@@ -53,10 +53,12 @@ describe("caption wrapping", () => {
     ctx.fillText.mockClear();
     const previewed = engine.renderText(clip, 180, 320, 0, { x: 0.5, y: 0.5 });
 
-    expect(exportLines).toEqual(["Captions em português: ação,", "criação e precisão."]);
+    expect(exportLines).toEqual(["Captions em português:", "ação, criação e precisão."]);
     expect(ctx.fillText.mock.calls.map(([text]) => text)).toEqual(exportLines);
     expect(previewed.textMetrics).toEqual(exported.textMetrics);
-    expect(exported.textMetrics.width + 20).toBeLessThanOrEqual(360 * 0.9);
+    // A portrait frame wraps narrower than the landscape 90% so the block clears the
+    // publishing app's right-hand action rail (1/9 of the width on each side).
+    expect(exported.textMetrics.width + 20).toBeLessThanOrEqual(360 * (1 - 2 / 9));
   });
 
   it("preserves explicit and empty lines and contains long unbroken words", () => {
@@ -82,5 +84,30 @@ describe("caption wrapping", () => {
     });
     engine.renderText(clip, 360, 640);
     expect(ctx.fillText.mock.calls.map(([text]) => text)).toEqual([clip.text]);
+  });
+
+  it("lifts a portrait caption clear of the band the publishing app draws over the picture", () => {
+    const { engine, ctx } = setup();
+    const clip = engine.createTextClip({
+      trackId: "captions", startTime: 0,
+      text: "﴿٢﴾ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+      metadata: { captionSource: "whisper" },
+    });
+    const placed = { ...clip, transform: { ...clip.transform, position: { x: 0.5, y: 0.85 } } };
+    const portrait = engine.renderText(placed, 1080, 1920);
+    const portraitY = ctx.translate.mock.calls.at(-1)?.[1] as number;
+    const bandTop = 1920 - 1920 / 6;
+    expect(portraitY + portrait.textMetrics.height / 2).toBeLessThanOrEqual(bandTop + 0.001);
+
+    ctx.translate.mockClear();
+    const landscape = engine.renderText(placed, 1920, 1080);
+    expect(ctx.translate.mock.calls.at(-1)?.[1]).toBeCloseTo(0.85 * 1080);
+    expect(landscape.textMetrics.height).toBeGreaterThan(0);
+  });
+
+  it("wraps portrait captions inside the publishing app's safe width", () => {
+    const clip = { metadata: { captionSource: "srt" }, transform: { scale: { x: 1, y: 1 } } } as unknown as Parameters<typeof getCaptionWrapWidth>[0];
+    expect(getCaptionWrapWidth(clip, 1920, 1, 1080)).toBeCloseTo(1920 * 0.9 - 20);
+    expect(getCaptionWrapWidth(clip, 1080, 1, 1920)).toBeCloseTo(1080 * (1 - 2 / 9) - 20);
   });
 });

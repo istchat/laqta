@@ -64,6 +64,22 @@ describe("caption layout", () => {
     expect(l.boxes[0].y + l.boxes[0].height).toBeCloseTo(450);
   });
 
+  it("keeps a portrait caption above the band the publishing app draws over the picture", () => {
+    const portrait = { ...style, fontSize: 114 };
+    const l = layoutCaption({ text: "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", style: portrait }, 1080, 1920, measure);
+    const box = l.boxes[0];
+    // 320 px of a 1920-high frame is Instagram's caption and action band.
+    expect(box.y + box.height).toBeLessThanOrEqual(1920 - 320 + 0.001);
+    // 120 px of a 1080-wide frame is its right-hand action rail.
+    expect(box.x).toBeGreaterThanOrEqual(120 - 0.001);
+    expect(box.x + box.width).toBeLessThanOrEqual(1080 - 120 + 0.001);
+  });
+
+  it("leaves the landscape bottom margin as it was", () => {
+    const l = layoutCaption({ text: "Hi", style }, 1920, 1080, measure);
+    expect(l.boxes[0].y + l.boxes[0].height).toBeCloseTo(1080 - 40);
+  });
+
   it("places top, center and negative lines", () => {
     const top = layoutCaption({ text: "Hi", style: { ...style, position: "top" } }, 1000, 500, measure);
     expect(top.boxes[0].y).toBeCloseTo(40);

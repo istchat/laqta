@@ -33,6 +33,27 @@ export interface CaptionLayout {
 
 export const DEFAULT_CAPTION_FONT_SIZE = 24;
 
+/**
+ * Platform UI drawn over a portrait frame. Instagram Reels, TikTok and Shorts put their caption,
+ * actions and audio row over the bottom sixth of a 1080x1920 frame (320 px) and their action rail
+ * over the right ninth (120 px). A caption inside those bands is in the file but not readable in
+ * the app the video is published to, so a portrait frame reserves both.
+ */
+export const PORTRAIT_UI_BOTTOM_RATIO = 1 / 6;
+export const PORTRAIT_UI_RIGHT_RATIO = 1 / 9;
+
+/** Pixels of the frame the publishing app covers with its own UI. Zero on a landscape frame. */
+export function platformUiInsets(
+  canvasWidth: number,
+  canvasHeight: number,
+): { readonly bottom: number; readonly right: number } {
+  if (canvasHeight <= canvasWidth) return { bottom: 0, right: 0 };
+  return {
+    bottom: canvasHeight * PORTRAIT_UI_BOTTOM_RATIO,
+    right: canvasWidth * PORTRAIT_UI_RIGHT_RATIO,
+  };
+}
+
 /** The caption look an imported cue starts from before a format overrides individual properties. */
 export const DEFAULT_CAPTION_STYLE: SubtitleStyle = {
   fontFamily: "Inter",
@@ -106,8 +127,11 @@ export function layoutCaption(
   const padX = style.boxPaddingX ?? 10;
   const padY = style.boxPaddingY ?? 0;
   const safe = style.safeMargin === undefined ? undefined : clamp(style.safeMargin, 0, 0.25);
-  const marginX = safe === undefined ? 0 : safe * canvasWidth;
-  const marginY = safe === undefined ? fontSize * 2 : safe * canvasHeight;
+  const insets = platformUiInsets(canvasWidth, canvasHeight);
+  // A portrait frame keeps the caption above the band the publishing app draws over the picture;
+  // an explicit safeMargin is the author's own choice and wins over that default.
+  const marginX = safe === undefined ? insets.right : safe * canvasWidth;
+  const marginY = safe === undefined ? fontSize * 2 + insets.bottom : safe * canvasHeight;
 
   const sizePct = cue?.size === undefined ? 100 : clamp(cue.size, 1, 100);
   const availableWidth = canvasWidth - 2 * marginX;

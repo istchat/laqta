@@ -16,6 +16,7 @@ import { MotionShaderRenderer } from "../motion/motion-shader-renderer";
 import { getMotionShaderDef } from "../motion/shaders";
 import { editRuns, isRichTextClip, migrateTextClipRuns, normalizeRuns, runsForText } from "./rich-text";
 import { blockBounds, drawRichText, layoutRichTextOnCanvas } from "./rich-text-render";
+import { platformUiInsets } from "../captions/caption-layout";
 import type { RichLayout } from "./rich-text-layout";
 
 interface CreateTextClipOptions {
@@ -56,11 +57,15 @@ export function getCaptionWrapWidth(
   clip: Pick<TextClip, "metadata" | "transform">,
   canvasWidth: number,
   contentScaleX = 1,
+  canvasHeight = 0,
 ): number | undefined {
   // Captions wrap at 90% of the frame; template text opts in with a `wrapWidthRatio` (0..1 of the frame width).
+  // A portrait frame narrows that to keep the block clear of the publishing app's right-hand rail.
+  const insets = platformUiInsets(canvasWidth, canvasHeight);
+  const captionRatio = Math.min(0.9, 1 - (2 * insets.right) / Math.max(1, canvasWidth));
   const ratio =
     typeof clip.metadata?.captionSource === "string"
-      ? 0.9
+      ? captionRatio
       : typeof clip.metadata?.wrapWidthRatio === "number" && clip.metadata.wrapWidthRatio > 0
         ? Math.min(1, clip.metadata.wrapWidthRatio)
         : undefined;
@@ -306,7 +311,7 @@ export class TitleEngine {
     }
 
     const captionWrapWidth = getCaptionWrapWidth(
-      { ...clip, transform }, width, contentScale.x,
+      { ...clip, transform }, width, contentScale.x, height,
     );
     // Styled titles lay out through the shared run layout; plain titles keep the original path untouched.
     const richLayout: RichLayout | null = isRichTextClip({ runs: clip.runs, style })
@@ -320,6 +325,20 @@ export class TitleEngine {
 
     let posX = transform.position.x * width;
     let posY = transform.position.y * height;
+
+    // A portrait frame is published to an app that draws over the picture: Reels, Shorts and
+    // TikTok cover the bottom sixth with their caption, actions and audio row. Captions are
+    // lifted clear of that band; titles and graphics keep the author's own placement.
+    if (typeof clip.metadata?.captionSource === "string") {
+      const insets = platformUiInsets(width, height);
+      if (insets.bottom > 0) {
+        const blockHeight = (richLayout ? richLayout.height : metrics.height)
+          * Math.abs(transform.scale.y * contentScale.y);
+        const limit = height - insets.bottom;
+        const bottom = posY + blockHeight / 2;
+        if (bottom > limit) posY = Math.max(blockHeight / 2, posY - (bottom - limit));
+      }
+    }
 
     if (clip.scroll) {
       // Roll / crawl: shared by preview and export (both render through here).
