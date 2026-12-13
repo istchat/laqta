@@ -18,6 +18,14 @@ export function defaultProjectName(): string {
   return snapshot.locale === "ar" ? "مشروع جديد" : "New Project";
 }
 
+/** Projects saved with an old English default name show the current default
+ *  instead, so nobody has to rename their own project to lose our string. */
+export function projectDisplayName(name: string): string {
+  const trimmed = name.trim();
+  if (trimmed === "New Project" || trimmed === "Untitled Project" || trimmed === "") return defaultProjectName();
+  return name;
+}
+
 export interface LanguageSnapshot {
   readonly preference: LanguagePreference;
   readonly locale: Locale;

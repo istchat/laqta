@@ -1,3 +1,4 @@
+import { projectDisplayName } from "@openreel/i18n";
 import { useState, type ReactNode } from "react";
 import { Button } from "@openreel/ui";
 import { useRouter } from "../../../hooks/use-router";
@@ -27,7 +28,7 @@ export function MobileEditorHeader({onAI, onExport, menu, exportControl, exportL
   return <div className="mobile-editor-topbar" data-platform={android ? "android" : "ios"}>
     <Button variant="ghost" size="icon" className="mobile-editor-icon-button" aria-label={android ? t("Close project") : t("Back to projects")} disabled={leaving} onClick={() => void back()}><MobileEditorIcon name={android ? "close" : "back"}/></Button>
     <div className="mobile-editor-title">
-      <ProjectSwitcher menuContent={menu} trigger={<Button variant="ghost" aria-label={t("Project menu")} className="mobile-editor-title-button"><strong>{project.name}</strong><span>{Math.min(project.settings.width, project.settings.height)}p · {project.settings.frameRate} {t("fps ·")} <WorkspaceSaveStatus/></span></Button>}/>
+      <ProjectSwitcher menuContent={menu} trigger={<Button variant="ghost" aria-label={t("Project menu")} className="mobile-editor-title-button"><strong>{projectDisplayName(project.name)}</strong><span>{Math.min(project.settings.width, project.settings.height)}p · {project.settings.frameRate} {t("fps ·")} <WorkspaceSaveStatus/></span></Button>}/>
     </div>
     <Button className="mobile-editor-ai" aria-label={t("AI assist")} onClick={onAI}><MobileEditorIcon name="sparkle" size={15}/>AI</Button>
     {exportControl ?? <Button className="mobile-editor-export" disabled={exportDisabled} onClick={onExport}>{exportLabel}</Button>}
