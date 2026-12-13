@@ -21,8 +21,25 @@ export function usePhonePinchZoom(
   } | null>(null);
 
   useEffect(() => {
-    const element = target.current;
-    if (!enabled || !element) return;
+    if (!enabled) return;
+    // The phone scroller mounts after the editor module loads, so the ref can
+    // still be empty on the first effect. Keep looking for it for a moment.
+    let element: HTMLElement | null = target.current;
+    let retry: number | null = null;
+    let attempts = 0;
+    const attach = () => {
+      element = target.current;
+      if (!element && attempts < 120) {
+        attempts += 1;
+        retry = requestAnimationFrame(attach);
+        return;
+      }
+      if (!element) return;
+      element.addEventListener("touchstart", onTouchStart, { passive: true });
+      element.addEventListener("touchmove", onTouchMove, { passive: false });
+      element.addEventListener("touchend", onTouchEnd, { passive: true });
+      element.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    };
 
     const distanceBetween = (touches: TouchList): number => {
       const [a, b] = [touches[0], touches[1]];
@@ -52,6 +69,8 @@ export function usePhonePinchZoom(
       }
       // Stop the page from zooming or scrolling under the editor.
       event.preventDefault();
+      (window as unknown as { __pinchMoves?: number }).__pinchMoves =
+        ((window as unknown as { __pinchMoves?: number }).__pinchMoves ?? 0) + 1;
       const ratio = distanceBetween(event.touches) / Math.max(1, pinch.distance);
       const next = Math.min(
         ZOOM_PRESETS.MAX,
@@ -69,11 +88,10 @@ export function usePhonePinchZoom(
       if (event.touches.length < 2) pinchRef.current = null;
     };
 
-    element.addEventListener("touchstart", onTouchStart, { passive: true });
-    element.addEventListener("touchmove", onTouchMove, { passive: false });
-    element.addEventListener("touchend", onTouchEnd, { passive: true });
-    element.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    attach();
     return () => {
+      if (retry !== null) cancelAnimationFrame(retry);
+      if (!element) return;
       element.removeEventListener("touchstart", onTouchStart);
       element.removeEventListener("touchmove", onTouchMove);
       element.removeEventListener("touchend", onTouchEnd);
