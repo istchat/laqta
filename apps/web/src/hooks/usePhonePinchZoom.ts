@@ -83,8 +83,6 @@ export function usePhonePinchZoom(
       }
       // Stop the page from zooming or scrolling under the editor.
       event.preventDefault();
-      (window as unknown as { __pinchMoves?: number }).__pinchMoves =
-        ((window as unknown as { __pinchMoves?: number }).__pinchMoves ?? 0) + 1;
       const ratio = distanceBetween(event.touches) / Math.max(1, pinch.distance);
       const next = Math.min(
         ZOOM_PRESETS.MAX,
