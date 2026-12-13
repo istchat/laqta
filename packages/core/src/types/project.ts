@@ -466,7 +466,7 @@ export interface MediaMetadata {
 }
 
 export interface StockMediaSource {
-  readonly provider: "wikimedia-commons";
+  readonly provider: "wikimedia-commons" | "openverse";
   readonly id: string;
   readonly title: string;
   readonly creator: string;

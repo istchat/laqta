@@ -5,6 +5,7 @@ import { useUIStore } from "../../stores/ui-store";
 import { useTimelineStore } from "../../stores/timeline-store";
 import type { BackgroundPreset } from "../../services/background-generator";
 import { StockFootagePanel } from "./StockFootagePanel";
+import { StockImagesPanel } from "./StockImagesPanel";
 import { WorkspaceTabs, workspaceTabPanel } from "./WorkspacePrimitives";
 import { useT } from "@openreel/i18n/react";
 const BACKGROUND_GROUPS: { category: BackgroundPreset["category"]; title: string }[] = [
@@ -36,6 +37,7 @@ export function WorkspaceStockPanel({
         onChange={setTab}
         options={[
           { value: "footage", label: t("Footage") },
+          { value: "images", label: t("Images") },
           { value: "backgrounds", label: t("Backgrounds") },
         ]}
       />
@@ -45,6 +47,8 @@ export function WorkspaceStockPanel({
       >
         {tab === "footage" ? (
           <StockFootagePanel />
+        ) : tab === "images" ? (
+          <StockImagesPanel />
         ) : tab === "backgrounds" ? (
           <div className="flex-1 min-h-0 overflow-auto px-2.5 pb-3">
             <div className="workspace-search mb-3">
