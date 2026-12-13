@@ -126,10 +126,8 @@ export function usePhonePinchZoom(
         pinch.ruler.style.transformOrigin = "left top";
         pinch.ruler.style.transform = `scaleX(${applied})`;
       }
-      if (pinch.scroller) {
-        const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
-        pinch.scroller.scrollLeft = timeAtMid * pinch.pixelsPerSecond * applied - pinch.midX;
-      }
+      // No scroll write during the gesture: it forces layout of the whole lane
+      // stack on every move. The anchor is applied once on release.
       // Keep the moment under the fingers in place: the time at the midpoint
       // before the zoom stays at the midpoint after it.
       const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
