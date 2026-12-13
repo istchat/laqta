@@ -50,6 +50,9 @@ export function usePhonePinchZoom(
     lanes: HTMLElement | null;
     ruler: HTMLElement | null;
     scroller: HTMLElement | null;
+    scrollerOverflow: string;
+    scrollerScrollLeft: number;
+    scrollerScrollTop: number;
   } | null>(null);
 
   useEffect(() => {
@@ -96,7 +99,14 @@ export function usePhonePinchZoom(
         lanes: lanesInside(element),
         ruler: element.querySelector<HTMLElement>(".workspace-time-ruler"),
         scroller,
+        scrollerOverflow: scroller?.style.overflow ?? "",
+        scrollerScrollLeft: scroller?.scrollLeft ?? 0,
+        scrollerScrollTop: scroller?.scrollTop ?? 0,
       };
+      // The browser starts a native pan before our first touchmove; left alone it
+      // scrolls under the gesture, and every scroll re-renders the timeline. That
+      // was the 20+ long tasks per pinch.
+      if (scroller) scroller.style.overflow = "hidden";
     };
 
     const onTouchMove = (event: TouchEvent) => {
@@ -145,6 +155,11 @@ export function usePhonePinchZoom(
       const clearPreview = () => {
         if (pinch?.lanes) { pinch.lanes.style.transform = ""; pinch.lanes.style.willChange = ""; }
         if (pinch?.ruler) pinch.ruler.style.transform = "";
+        if (pinch?.scroller) {
+          pinch.scroller.style.overflow = pinch.scrollerOverflow;
+          pinch.scroller.scrollLeft = pinch.scrollerScrollLeft;
+          pinch.scroller.scrollTop = pinch.scrollerScrollTop;
+        }
       };
       if (pending === null || !pinch || pending === pinch.pixelsPerSecond) {
         clearPreview();
