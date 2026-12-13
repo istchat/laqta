@@ -511,7 +511,9 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
       setSegments(placed.map((verse, index) => ({
         // The mushaf supplies the words and the ayah marker. Uncertainty lives in
         // confidence, never in the text: a stray mark must not reach the video.
-        text: `﴿${toArabicDigits(range.first + index)}﴾ ${verse.text}`,
+        // U+06DD with the digits after it draws the number inside the ayah roundel in
+        // mushaf typography; the ornate ﴿١﴾ form stays available as an alternative.
+        text: `${verse.text} ۝${toArabicDigits(range.first + index)}`,
         startTime: verse.start,
         endTime: verse.end,
         confidence: verse.confident ? 1 : 0.5,

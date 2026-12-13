@@ -27,7 +27,9 @@
 .mobile-caption-toggle [role="switch"][data-state="checked"] { background: #2bd49a; }
 .mobile-caption-toggle [role="switch"] > span { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transform: none; box-shadow: 0 1px 3px rgb(0 0 0 / .4); }
 .mobile-caption-toggle [role="switch"][data-state="checked"] > span { transform: translateX(20px); }
-.mobile-caption-sheet .mobile-caption-primary { height: 50px; min-height: 50px; min-width: 0; padding: 0 16px; border: 0; border-radius: 12px; background: #2bd49a; color: #062a1d; font: inherit; font-size: 16px; font-weight: 600; line-height: normal; }
+/* The primary action stays reachable however long the review list grows: a sticky
+   action inside the scrolling sheet, with the list passing underneath it. */
+.mobile-caption-sheet .mobile-caption-primary { position: sticky; bottom: 10px; z-index: 2; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); height: 50px; min-height: 50px; min-width: 0; padding: 0 16px; border: 0; border-radius: 12px; background: #2bd49a; color: #062a1d; font: inherit; font-size: 16px; font-weight: 600; line-height: normal; }
 .mobile-caption-sheet .mobile-caption-secondary { min-height: 40px; font: inherit; border-radius: 10px; background: #2a2c31; color: #e8e9ec; }
 .mobile-caption-status { margin: 0; font-size: 12px; line-height: 1.5; color: #a1a4ac; }
 .mobile-caption-error { margin: 0; font-size: 13px; line-height: 1.5; color: #f27b7f; }
