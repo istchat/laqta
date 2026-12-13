@@ -24,6 +24,7 @@ import { createEditorProject } from "./services/project-creation";
 import { toast } from "./stores/notification-store";
 import { useSceneDetectionDialogStore } from "./stores/scene-detection-dialog-store";
 import { translateNow } from "@openreel/i18n/translate";
+import { useT } from "@openreel/i18n/react";
 
 // Polls accepted KieAI generations; loads after first paint so the poller and the KieAI client are not in the startup chunk.
 const KieAIPollerHost = lazy(() => import("./hooks/KieAIPollerHost"));
@@ -76,6 +77,7 @@ const PRESET_DIMENSIONS: Record<string, SocialMediaCategory> = {
 };
 
 function App() {
+  const t = useT();
   const activeModal = useUIStore((state) => state.activeModal);
   const closeModal = useUIStore((state) => state.closeModal);
   const skipWelcomeScreen = useUIStore((state) => state.skipWelcomeScreen);
@@ -292,14 +294,14 @@ function App() {
         <LoadingSpinner
           message={
             isChecking
-              ? translateNow("Checking for saved projects...")
+              ? t("Checking for saved projects...")
               : showDialog
-                ? translateNow("Choose a saved project or start fresh...")
-                : translateNow("Opening project...")
+                ? t("Choose a saved project or start fresh...")
+                : t("Opening project...")
           }
         />
       ) : (
-        <Suspense fallback={<LoadingSpinner message={translateNow("Loading editor...")} />}>
+        <Suspense fallback={<LoadingSpinner message={t("Loading editor...")} />}>
           <EditorInterface />
         </Suspense>
       )}
