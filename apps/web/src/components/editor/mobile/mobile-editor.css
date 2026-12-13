@@ -62,3 +62,12 @@
 .editor-shell.editor-phone .workspace-project-card footer p { flex: 1; min-width: 0; font-size: 10px; line-height: 12px; }
 .editor-shell.editor-phone .workspace-project-card footer button { width: auto; height: 44px; min-height: 44px; flex-shrink: 0; }
 .editor-shell.editor-phone .workspace-timeline-empty { padding: 16px; text-align: center; }
+
+/* 44px tap targets for primary phone controls */
+.mobile-editor-header { height: calc(56px + env(safe-area-inset-top, 0px)); }
+.mobile-editor-topbar { height: 56px; }
+.mobile-editor-topbar .mobile-editor-icon-button { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+.mobile-editor-topbar .mobile-editor-title-button { min-height: 44px; }
+.mobile-editor-topbar .mobile-editor-ai,
+.mobile-editor-topbar .mobile-editor-export,
+.mobile-editor-topbar .mobile-native-export button { height: 44px; min-height: 44px; border-radius: 22px; }

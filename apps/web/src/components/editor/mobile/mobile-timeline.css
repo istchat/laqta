@@ -57,3 +57,6 @@
 .mobile-track-layers-popover [data-track-layer-actions] { flex: 0 0 100%; flex-wrap: wrap; opacity: 1; }
 .mobile-timeline-advanced-popover .workspace-timeline-advanced { max-width: 100%; padding: 0; overflow: visible; }
 .mobile-timeline-advanced-popover .workspace-timeline-advanced .ml-auto { margin-inline-start: 0; flex-wrap: wrap; gap: 8px; }
+
+/* 44px tap target for the phone add-media button, same centre */
+.editor-phone [data-phone-timeline] .mobile-timeline-add { top: 91px; right: 8px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
