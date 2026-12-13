@@ -429,7 +429,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
               chunk.timestamp?.[1] ?? Math.min(sourceDuration, start + 3),
             );
             return {
-              text: chunk.text.trim(),
+              text: stripNonSpeechTokens(chunk.text),
               startTime: Math.min(
                 clipEndTime,
                 clip.startTime + start / playbackSpeed,
@@ -446,9 +446,9 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
             (segment) =>
               segment.text.length > 0 && segment.endTime > segment.startTime,
           );
-        if (nextSegments.length === 0 && result.text?.trim()) {
+        if (nextSegments.length === 0 && stripNonSpeechTokens(result.text ?? "")) {
           nextSegments.push({
-            text: result.text.trim(),
+            text: stripNonSpeechTokens(result.text ?? ""),
             startTime: clip.startTime,
             endTime: clipEndTime,
             confidence: 1,
@@ -462,7 +462,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
       }
       ownerRef.current = owner;
       setSegments(allSegments);
-      setProgressMessage("Captions are ready to add");
+      setProgressMessage(translateNow("Captions are ready to add"));
     } catch (reason) {
       if (request !== generation.current) return;
       ownerRef.current = null;
@@ -543,6 +543,11 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
 export type AutoCaptionControls = ReturnType<typeof useAutoCaptions>;
 
 /** Caption text cleanup only; source audio and cue boundaries stay intact. */
+/** Whisper marks non-speech as bracketed tokens ([Music], [BLANK_AUDIO]); they are not captions. */
+export function stripNonSpeechTokens(text: string): string {
+  return text.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
+}
+
 export function removeCaptionFillers(text: string): string {
   return text.replace(/(^|[\s,;:—–])(?:um+|uh+)(?=$|[\s,.!?;:—–])/gi, "$1")
     .replace(/\s+([,.!?;:])/g, "$1").replace(/([,;:])(?:\s*[,;:])+/g, "$1").replace(/^[\s,;:—–]+|[\s,;:—–]+$/g, "")
