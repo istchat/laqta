@@ -53,7 +53,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { useProjectStore } from "../../stores/project-store";
 import { useTimelineStore, ZOOM_PRESETS } from "../../stores/timeline-store";
 import { useCompactEditor } from "../../hooks/useCompactEditor";
-import { usePhonePinchZoom } from "../hooks/usePhonePinchZoom";
+import { usePhonePinchZoom } from "../../hooks/usePhonePinchZoom";
 import { usePhoneEditor } from "../../hooks/usePhoneEditor";
 import { usePhoneTimeline } from "./mobile/usePhoneTimeline";
 import { phoneTrackLayout, phoneKeyframesHeight, phoneDecorationScroll } from "./mobile/mobile-timeline-layout";
