@@ -292,14 +292,14 @@ function App() {
         <LoadingSpinner
           message={
             isChecking
-              ? "Checking for saved projects..."
+              ? translateNow("Checking for saved projects...")
               : showDialog
-                ? "Choose a saved project or start fresh..."
-                : "Opening project..."
+                ? translateNow("Choose a saved project or start fresh...")
+                : translateNow("Opening project...")
           }
         />
       ) : (
-        <Suspense fallback={<LoadingSpinner message="Loading editor..." />}>
+        <Suspense fallback={<LoadingSpinner message={translateNow("Loading editor...")} />}>
           <EditorInterface />
         </Suspense>
       )}
