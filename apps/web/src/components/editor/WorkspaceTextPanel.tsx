@@ -248,7 +248,8 @@ export function WorkspaceTextPanel({
                   className="workspace-caption-generate w-full h-8"
                   onClick={() => { setTab("captions"); if (phone) useEditorWorkspaceStore.getState().setMobileCaptionsOpen(true); }}
                 >
-                  {t("Generate captions")}
+                  {/* This card opens the captions sheet; the sheet is where captions are generated. */}
+                  {t("Open captions")}
                 </Button>
               </div>
             </>
