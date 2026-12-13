@@ -1,5 +1,5 @@
 {
-  "A new version of OpenReel is ready to download.": "OpenReel 新版本已可下载。",
+  "A new version of لقطة is ready to download.": "لقطة 新版本已可下载。",
   "AI edit": "AI 剪辑",
   "Advanced Options ({count})": "高级选项（{count}）",
   "Advanced fields": "高级字段",
@@ -91,7 +91,6 @@
   "On your desktop.": "在你的桌面上。",
   "Open editor": "打开编辑器",
   "Open {name}": "打开 {name}",
-  "OpenReel needs local file access and canvas rendering. Open this page in a current browser to edit on your phone, tablet or computer.": "OpenReel 需要本地文件访问和画布渲染。请在现代浏览器中打开此页面，以便在手机、平板或电脑上编辑。",
   "Opening project": "正在打开项目",
   "Or just pick a format and start": "或者直接选一种格式开始",
   "Pick a format and start creating. You can change this anytime.": "选择一种格式开始创作，之后随时可以更改。",
@@ -185,5 +184,6 @@
   "{name} preview. Hover or focus to play the template animation.": "{name} 预览。悬停或聚焦可播放模板动画。",
   "{name} slider": "{name}滑块",
   "{name} template categories": "{name}模板分类",
-  "{seconds}s": "{seconds} 秒"
+  "{seconds}s": "{seconds} 秒",
+  "لقطة needs local file access and canvas rendering. Open this page in a current browser to edit on your phone, tablet or computer.": "لقطة 需要本地文件访问和画布渲染。请在现代浏览器中打开此页面，以便在手机、平板或电脑上编辑。"
 }

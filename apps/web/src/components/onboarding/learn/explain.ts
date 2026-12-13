@@ -32,7 +32,7 @@ export async function askAiToExplain(lesson: LessonDef): Promise<void> {
 /** "Do this step for me": a scoped edit request. The chat shows the change summary with Undo. */
 export function buildDoStepPrompt(lesson: LessonDef): string | null {
   if (!lesson.doPrompt) return null;
-  return `I'm learning OpenReel and want you to do just this one step for me, then stop and tell me in one sentence what you changed: ${lesson.doPrompt} Do not make any other changes.`;
+  return `I'm learning لقطة and want you to do just this one step for me, then stop and tell me in one sentence what you changed: ${lesson.doPrompt} Do not make any other changes.`;
 }
 
 /** Opens the chat panel and asks the AI to perform the lesson step. The project change completes the lesson. */

@@ -24,7 +24,7 @@ export function describePresetDiff(diff: PresetDiff): string {
   if (diff.count === 0) {
     return diff.presetId === "openreel"
       ? "لقطة defaults. No keys are remapped."
-      : `${name}-style: 0 keys changed. OpenReel's own keys already match.`;
+      : `${name}-style: 0 keys changed. لقطة own keys already match.`;
   }
   const noun = diff.count === 1 ? "key" : "keys";
   const base = `${name}-style: ${diff.count} ${noun} changed.`;

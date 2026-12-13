@@ -23,7 +23,7 @@ export function describeCodec(codec: string | null | undefined, fileName?: strin
 export function undecodableMessage(label: string, desktop: boolean): string {
   return desktop
     ? `This video's codec (${label}) could not be decoded. Check that the original file is still on disk, or create a proxy.`
-    : `This browser cannot decode ${label} video. Create a preview proxy for this clip (Media panel, Proxies) or use the OpenReel desktop app, which plays it directly.`;
+    : `This browser cannot decode ${label} video. Create a preview proxy for this clip (Media panel, Proxies) or use the لقطة desktop app, which plays it directly.`;
 }
 
 /** The explanation for a Blob whose video track exists but cannot be decoded here; null when decoding is fine. */

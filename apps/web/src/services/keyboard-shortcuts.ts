@@ -1210,7 +1210,7 @@ export interface PresetDiffEntry {
 export interface PresetDiff {
   presetId: string;
   presetName: string;
-  /** Number of commands whose binding differs from the OpenReel default. */
+  /** Number of commands whose binding differs from the لقطة default. */
   count: number;
   changes: PresetDiffEntry[];
   /** Binding the search palette uses under this preset. */
