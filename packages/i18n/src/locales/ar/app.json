@@ -1,9 +1,12 @@
 {
+  "30 fps": "30 إطار/ث",
   "5 tracks ·": "5 مسارات ·",
+  "60 fps": "60 إطار/ث",
   "AI assist": "مساعدة الذكاء الاصطناعي",
   "About لقطة": "حول لقطة",
   "Action history": "سجل الإجراءات",
   "Add": "إضافة",
+  "Add a clip, text, or graphics to the timeline before exporting.": "أضف مقطعًا أو نصًا أو رسمًا إلى الشريط الزمني قبل التصدير.",
   "Add this folder to favourites": "إضافة هذا المجلد إلى المفضلة",
   "Add to favourites": "إضافة إلى المفضلة",
   "Add to timeline": "إضافة إلى الشريط الزمني",
@@ -179,5 +182,6 @@
   "fps ·": "إطار/ث ·",
   "of": "من",
   "{length} items": "{length} عنصر",
-  "{length} selected": "{length} محدد"
+  "{length} selected": "{length} محدد",
+  "{value} fps": "{value} إطار/ث"
 }
