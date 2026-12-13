@@ -28,7 +28,9 @@ export function PreviewTimecode({ position, duration, frameRate, disabled = fals
     timeline.seekTo(Math.min(duration, Math.max(0, seconds)));
     timeline.scrollToPlayhead();
   };
-  return <div className="relative flex shrink-0 items-center gap-1 font-mono text-[11px] tabular-nums">
+  // dir="ltr": in an RTL page the bidi algorithm lays the two number runs out right to left, which
+  // renders "0:51 / 0:00" for a position of 0:00 in a 0:51 project.
+  return <div dir="ltr" className="relative flex shrink-0 items-center gap-1 font-mono text-[11px] tabular-nums">
     <Input aria-label={t("Playhead timecode")} aria-describedby={id} title={startTimecode ? t("Go to a frame · {frameRate} fps · sequence timecode starting at {startTimecode}. You can also enter seconds.", { frameRate: String(frameRate), startTimecode: String(startTimecode) }) : t("Go to a frame · {frameRate} fps · HH:MM:SS:FF (non-drop-frame). You can also enter seconds.", { frameRate: String(frameRate) })}
       disabled={disabled} value={editing ? draft : label(position)}
       aria-invalid={error} spellCheck={false}

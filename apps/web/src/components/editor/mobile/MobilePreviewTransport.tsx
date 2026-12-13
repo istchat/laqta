@@ -12,7 +12,7 @@ export function MobilePreviewTransport({position, duration, playing, lockedReaso
   const t = useT();
   return <div className="mobile-preview-transport">
     <div className="mobile-preview-time">
-      <Popover><PopoverTrigger asChild><Button variant="ghost" aria-label={t("Preview position and options")} title={t("Go to a time or adjust preview options")}>{shortTime(position)}<span>/ {shortTime(duration)}</span></Button></PopoverTrigger>
+      <Popover><PopoverTrigger asChild><Button variant="ghost" dir="ltr" data-phone-timecode aria-label={t("Preview position and options")} title={t("Go to a time or adjust preview options")}>{shortTime(position)}<span>/ {shortTime(duration)}</span></Button></PopoverTrigger>
         <PopoverContent align="start" className="mobile-preview-options w-[min(366px,calc(100vw-24px))] p-2" aria-label={t("Preview controls")}>{children}</PopoverContent>
       </Popover>
     </div>
