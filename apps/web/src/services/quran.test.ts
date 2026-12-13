@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alignAyahs, plain, type Ayah, type Timed } from "./quran";
+import { alignAyahs, alignmentQuality, plain, type Ayah, type Timed } from "./quran";
 
 // The spans the fast model produced for the 51.9s Al-Fatiha recitation, verbatim
 // from the phone review pane on 6535bd7.
@@ -93,5 +93,25 @@ describe("alignAyahs with a repeating transcript", () => {
     for (let i = 1; i < out.length; i++) expect(out[i].start).toBeCloseTo(out[i - 1].end, 5);
     expect(out[0].start).toBe(SPANS[1].start);
     expect(out[out.length - 1].end).toBe(SPANS[SPANS.length - 1].end);
+  });
+});
+
+describe("alignmentQuality", () => {
+  it("calls a range suspect when fewer than half the verses matched", () => {
+    const out = alignAyahs(AYAHS, SPANS);
+    const q = alignmentQuality(out);
+    // 4 of 7 confident on the real transcript: exactly at the boundary, not suspect.
+    expect(q).toEqual({ confident: 4, total: 7, suspect: false });
+    // Wrong surah for this recitation: nothing matches, so every verse is suspect.
+    const wrong = alignAyahs(
+      [
+        { id: 1, text: "قُلۡ هُوَ ٱللَّهُ أَحَدٌ" },
+        { id: 2, text: "ٱللَّهُ ٱلصَّمَدُ" },
+        { id: 3, text: "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ" },
+        { id: 4, text: "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدٌ" },
+      ],
+      SPANS,
+    );
+    expect(alignmentQuality(wrong).suspect).toBe(true);
   });
 });

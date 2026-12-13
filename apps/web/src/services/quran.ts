@@ -141,6 +141,18 @@ export function alignAyahs(ayahs: Ayah[], spans: Timed[]): Placed[] {
   });
 }
 
+/**
+ * How much of the chosen range the recitation actually supports. Below half the
+ * verses matched, the range is probably not the one being recited: a monotonic
+ * matcher will still return an ordered sequence, so this is the guard that stops
+ * a confident-looking run of wrong verses.
+ */
+export function alignmentQuality(placed: Placed[]): { confident: number; total: number; suspect: boolean } {
+  const total = placed.length;
+  const confident = placed.filter((verse) => verse.confident).length;
+  return { confident, total, suspect: total > 0 && confident * 2 < total };
+}
+
 /** Ayahs for a range, clamped to the surah's own length. */
 export async function fetchRange(surah: number, first: number, last: number): Promise<Ayah[]> {
   const all = await fetchSurah(surah);
