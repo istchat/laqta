@@ -509,9 +509,9 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
       setQuranQuality(quality);
       const toArabicDigits = (value: number) => String(value).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
       setSegments(placed.map((verse, index) => ({
-        // The mushaf supplies the words; the number sits in the ayah marker, and an
-        // uncertain verse carries a visible mark rather than a quiet guess.
-        text: `${verse.confident ? "" : "؟ "}﴿${toArabicDigits(range.first + index)}﴾ ${verse.text}`,
+        // The mushaf supplies the words and the ayah marker. Uncertainty lives in
+        // confidence, never in the text: a stray mark must not reach the video.
+        text: `﴿${toArabicDigits(range.first + index)}﴾ ${verse.text}`,
         startTime: verse.start,
         endTime: verse.end,
         confidence: verse.confident ? 1 : 0.5,

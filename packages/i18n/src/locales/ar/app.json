@@ -332,5 +332,7 @@
   "Only {confident} of {total} verses matched the recitation. Check the surah and the ayah range.": "لم يتطابق إلا {confident} من {total} آيات مع التلاوة. تحقق من السورة ونطاق الآيات.",
   "Matching the verses to the recitation…": "جارٍ مطابقة الآيات بالتلاوة…",
   "Could not load the verses.": "تعذّر تحميل الآيات.",
-  "Quran": "المصحف"
+  "Quran": "المصحف",
+  "Surah": "السورة",
+  "This verse may not match the recitation": "قد لا تطابق هذه الآية التلاوة"
 }
