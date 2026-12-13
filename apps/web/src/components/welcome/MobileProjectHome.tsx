@@ -3,6 +3,7 @@ import {
   Button, Input, ScrollArea, DropdownMenu, DropdownMenuTrigger,
   DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator,
 } from "@openreel/ui";
+import { defaultProjectName } from "@openreel/i18n";
 import { useT } from "@openreel/i18n/react";
 import { translateNow } from "@openreel/i18n/translate";
 import { Film, PlayCircle, LoaderCircle } from "lucide-react";
@@ -103,7 +104,7 @@ export function MobileProjectHome({ initialTab }: { initialTab?: "templates" | "
   };
   const openEditor = async (mode: "record" | "ai" | "tour") => {
     if (operation.current) return;
-    if (!useProjectStore.getState().hasOpenProject) useProjectStore.getState().createNewProject("New Project");
+    if (!useProjectStore.getState().hasOpenProject) useProjectStore.getState().createNewProject(defaultProjectName());
     if (mode === "ai") useUIStore.getState().setPanelVisible("agentChat", true);
     if (mode === "record") useUIStore.getState().openModal("recorder");
     navigate("editor");
@@ -114,7 +115,7 @@ export function MobileProjectHome({ initialTab }: { initialTab?: "templates" | "
     operation.current = true; setOpening("import");
     try {
       await preserveCurrent();
-      useProjectStore.getState().createNewProject("New Project");
+      useProjectStore.getState().createNewProject(defaultProjectName());
       const projectId = useProjectStore.getState().project.id;
       useEditorWorkspaceStore.getState().setSection("media");
       navigate("editor");

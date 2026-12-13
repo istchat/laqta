@@ -1,3 +1,4 @@
+import { defaultProjectName } from "@openreel/i18n";
 import {
   useEffect,
   useCallback,
@@ -133,7 +134,7 @@ function App() {
       const request = ++newRequestId.current;
       const requestedHash = window.location.hash;
 
-      let projectName = "New Project";
+      let projectName = defaultProjectName();
       let width = 1920;
       let height = 1080;
       let frameRate = fps;

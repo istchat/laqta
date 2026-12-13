@@ -13,6 +13,11 @@ export const LANGUAGE_STORAGE_KEY = "openreel.language";
  *  always wins over this default. */
 export const DEFAULT_LANGUAGE_PREFERENCE: LanguagePreference = "ar";
 
+/** Name a brand-new project starts with, in the language the app is showing. */
+export function defaultProjectName(): string {
+  return snapshot.locale === "ar" ? "مشروع جديد" : "New Project";
+}
+
 export interface LanguageSnapshot {
   readonly preference: LanguagePreference;
   readonly locale: Locale;
