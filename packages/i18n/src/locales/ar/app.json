@@ -209,8 +209,10 @@
   "fps": "إطار/ث",
   "fps ·": "إطار/ث ·",
   "minute": "دقيقة",
+  "minutes": "دقيقة",
   "of": "من",
   "shortcut settings": "إعدادات الاختصارات",
+  "{count} minutes": "{count} دقيقة",
   "{length} items": "{length} عنصر",
   "{length} selected": "{length} محدد",
   "{value} fps": "{value} إطار/ث"

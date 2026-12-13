@@ -1,5 +1,6 @@
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
+import { usePhoneEditor } from "../../../hooks/usePhoneEditor";
 import {
   ContextMenuContent,
   ContextMenuLabel,
@@ -258,6 +259,29 @@ export function ClipContextMenu({
     if (isImage) return <Image size={14} className="text-primary" aria-hidden />;
     return null;
   };
+
+  const isPhone = usePhoneEditor();
+  const handlePhoneSplit = async () => {
+    if (!canAct(true)) return;
+    const playhead = useTimelineStore.getState().playheadPosition;
+    const inside = playhead > clip.startTime && playhead < clip.startTime + clip.duration;
+    const at = inside ? playhead : clip.startTime + clip.duration / 2;
+    await editTimelineSelection([clip.id], "split", at);
+    onClose?.();
+  };
+  if (isPhone) {
+    return (
+      <ContextMenuContent className="w-[200px] [&_[role=menuitem]]:gap-2 [&_[role=menuitem]]:text-sm"
+        onPointerDown={event => event.stopPropagation()} onMouseDown={event => event.stopPropagation()}
+        onMouseUp={event => event.stopPropagation()} onClick={event => event.stopPropagation()}>
+        <ContextMenuItem onSelect={handleCopy}><Copy size={14} aria-hidden />{t("Copy Clip")}</ContextMenuItem>
+        <ContextMenuItem disabled={editingDisabled} onSelect={() => void handleDuplicate()}><Layers size={14} aria-hidden />{t("Duplicate")}</ContextMenuItem>
+        <ContextMenuItem disabled={editingDisabled} onSelect={() => void handlePhoneSplit()}><Scissors size={14} aria-hidden />{t("Split")}</ContextMenuItem>
+        {isVideoWithAudio && <ContextMenuItem disabled={editingDisabled} onSelect={() => void handleSeparateAudio()}><Music size={14} aria-hidden />{t("Separate Audio")}</ContextMenuItem>}
+        <ContextMenuItem disabled={editingDisabled} onSelect={() => void handleDelete()}><Trash2 size={14} aria-hidden />{t("Delete")}</ContextMenuItem>
+      </ContextMenuContent>
+    );
+  }
 
   return (
     <ContextMenuContent className="w-[220px] [&_[role=menuitem]]:gap-2 [&_[role=menuitem]]:text-xs"

@@ -35,8 +35,8 @@ export function WorkspaceStockPanel({
         value={tab}
         onChange={setTab}
         options={[
-          { value: "footage", label: "Footage" },
-          { value: "backgrounds", label: "Backgrounds" },
+          { value: "footage", label: t("Footage") },
+          { value: "backgrounds", label: t("Backgrounds") },
         ]}
       />
       <div
