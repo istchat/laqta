@@ -22,7 +22,9 @@ const isDesktop =
   typeof window !== "undefined" && window.openreel?.platform === "desktop";
 
 const mobile = !isDesktop && isMobileBrowser(navigator);
-const blocked = mobile || (!isDesktop && !supportsBrowserEditing());
+// Phones get the phone editor instead of a gate: the mobile layout is part of
+// this app. A browser that cannot decode or record media is still stopped.
+const blocked = !isDesktop && !supportsBrowserEditing();
 
 if (!blocked) {
   installRawWorker();
