@@ -169,12 +169,15 @@ export function StockImagesPanel() {
         {results.map((item) => (
           <article key={item.id} className="overflow-hidden rounded-md border border-border bg-bg-2">
             <div className="relative aspect-video bg-black">
+              {/* A thumbnail that cannot load leaves the card's title and licence visible
+                  rather than a broken-image glyph, which reads as the result being unusable. */}
               <img
                 src={item.thumbnailUrl}
                 alt={item.title}
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
+                onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
               />
             </div>
             <div className="space-y-1 p-2">
