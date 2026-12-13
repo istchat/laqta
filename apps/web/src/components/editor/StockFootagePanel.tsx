@@ -322,7 +322,7 @@ export function StockFootagePanel() {
           placement.error?.message ||
             "The footage is in Project media. Add it to the timeline when the editor is ready.",
         );
-      setStatus(`Added ${item.title} to the timeline.`);
+      setStatus(t("Added {name} to the timeline.", { name: item.title }));
     } catch (cause) {
       if (owns())
         setError(
