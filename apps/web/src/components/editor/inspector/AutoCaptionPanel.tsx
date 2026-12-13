@@ -13,10 +13,12 @@ export function AutoCaptionPanel(props: AutoCaptionOptions) {
 }
 export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionControls }) {
   const t = useT();
-  const transcribeLabel = controls.sourceCount > 1 ? `Transcribe ${controls.sourceCount} Clips` : "Transcribe Selected Clip";
+  const transcribeLabel = controls.sourceCount > 1
+    ? t("Transcribe {count} Clips", { count: String(controls.sourceCount) })
+    : t("Transcribe Selected Clip");
   const { workerState, isTranscribing, isAdding, mutationBlocked, progress, progressMessage, selectedLanguage, setSelectedLanguage,
     selectedStyle, setSelectedStyle, selectedModel, handleModelChange, handlePrepareModel, handleTranscribe,
-    handleAddToTimeline, modelStatus, segments, error, canTranscribe } = controls;
+    handleAddToTimeline, modelStatus, segments, error, noSpeech, dismissNoSpeech, canTranscribe } = controls;
   const [modelOpen, setModelOpen] = useState(false);
   const modelExpanded = modelOpen || workerState === "loading";
   const [segmentPage, setSegmentPage] = useState(1);
@@ -112,6 +114,21 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
           <span className="font-normal text-[10px] text-red-400">
             {error}
           </span>
+        </Card>
+      )}
+
+      {noSpeech && !isTranscribing && (
+        <Card className="min-w-0 rounded-[7px] shadow-none text-fg p-2 space-y-2 border border-border bg-bg-2" role="status">
+          <div className="flex items-start gap-2">
+            <span className="mt-0.5 shrink-0 text-fg-3" aria-hidden>◍</span>
+            <span className="font-normal text-[10px] text-fg-2">
+              {t("No speech was found in this clip. Try again, or pick another clip from the timeline.")}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button onClick={() => { dismissNoSpeech(); void handleTranscribe(); }} type="button" className="h-7 flex-1 text-[12px] border border-border bg-bg-2 text-fg-2 hover:bg-bg-3">{t("Try again")}</Button>
+            <Button onClick={dismissNoSpeech} type="button" className="h-7 flex-1 text-[12px] border border-border bg-bg-2 text-fg-2 hover:bg-bg-3">{t("Dismiss")}</Button>
+          </div>
         </Card>
       )}
 

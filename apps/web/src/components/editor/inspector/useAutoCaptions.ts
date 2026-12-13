@@ -108,6 +108,8 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   >({});
   const [segments, setSegments] = useState<CaptionTranscriptSegment[]>([]);
   const [error, setError] = useState<string | null>(null);
+  // A clip with no speech is an outcome, not a failure: it gets its own surface.
+  const [noSpeech, setNoSpeech] = useState(false);
 
   const selectedItems = useUIStore((state) => state.selectedItems);
   const resolvedClipId =
@@ -236,7 +238,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
             const { index, total } = progressScope.current;
             const ratio = Math.max(0, Math.min(1, Number(event.data.progress ?? 0)));
             setProgress((index + .2 + ratio * .8) / total);
-            setProgressMessage(total === 1 ? "Transcribing selected clip locally…" : `Transcribing clip ${index + 1} of ${total} locally…`);
+            setProgressMessage(total === 1 ? translateNow("Transcribing selected clip locally…") : translateNow("Transcribing clip {index} of {total} locally…", { index: index + 1, total }));
           } else if (messageType === "ready") {
             cleanup();
             setWorkerState("ready");
@@ -355,6 +357,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     }
     ownerRef.current = owner;
     setError(null);
+    setNoSpeech(false);
     setSegments([]);
     setIsTranscribing(true);
     setProgress(0);
@@ -458,7 +461,9 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
         allSegments.push(...nextSegments);
       }
       if (allSegments.length === 0) {
-        throw new Error(owner.sources.length === 1 ? "No speech was detected in the selected clip." : "No speech was detected in the source clips.");
+        setProgressMessage("");
+        setNoSpeech(true);
+        return;
       }
       ownerRef.current = owner;
       setSegments(allSegments);
@@ -532,7 +537,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     setSelectedLanguage: (value: string) => { if (!busyRef.current) { setSelectedLanguage(value); onLanguageChange?.(value); } },
     selectedStyle, setSelectedStyle: (value: string) => { if (!busyRef.current) { setSelectedStyle(value); onStyleChange?.(value); } },
     selectedModel, handleModelChange, handlePrepareModel, handleTranscribe, handleAddToTimeline,
-    modelStatus, segments, error, canTranscribe, referenceTextStyle, referenceStyles, highlightWords, setHighlightWords, removeFillers, setRemoveFillers, cancel,
+    modelStatus, segments, error, noSpeech, dismissNoSpeech: () => setNoSpeech(false), canTranscribe, referenceTextStyle, referenceStyles, highlightWords, setHighlightWords, removeFillers, setRemoveFillers, cancel,
     sourceCount: sources.length,
     sourceName: ownerRef.current
       ? ownerRef.current.sourceLabel ?? (ownerRef.current.sources.length === 1 ? ownerRef.current.sources[0].media.name : `${ownerRef.current.sources.length} audio clips`)
@@ -543,9 +548,16 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
 export type AutoCaptionControls = ReturnType<typeof useAutoCaptions>;
 
 /** Caption text cleanup only; source audio and cue boundaries stay intact. */
-/** Whisper marks non-speech as bracketed tokens ([Music], [BLANK_AUDIO]); they are not captions. */
+/**
+ * Whisper marks non-speech as a small set of bracketed tokens ([Music],
+ * [BLANK_AUDIO]). Only those known markers are removed: a bracketed run that
+ * carries real words, as Arabic and Quranic text sometimes does, is kept, and a
+ * chunk that holds both keeps its speech.
+ */
+const NON_SPEECH_MARKERS = /\[\s*(?:music|applause|laughter|silence|blank_?audio|inaudible|noise|between|pause|sound effect|background noise)\s*\]/gi;
+
 export function stripNonSpeechTokens(text: string): string {
-  return text.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
+  return text.replace(NON_SPEECH_MARKERS, " ").replace(/\s+/g, " ").trim();
 }
 
 export function removeCaptionFillers(text: string): string {

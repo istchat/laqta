@@ -308,5 +308,11 @@
   "Transcript segments": "مقاطع النص",
   "Unlock the source track before adding captions.": "افتح قفل المسار المصدر قبل إضافة الترجمات.",
   "No speech was detected in the selected clip.": "لم يُعثر على كلام في المقطع المحدد.",
-  "No speech was detected in the source clips.": "لم يُعثر على كلام في المقاطع المصدر."
+  "No speech was detected in the source clips.": "لم يُعثر على كلام في المقاطع المصدر.",
+  "No speech was found in this clip. Try again, or pick another clip from the timeline.": "لم يُعثر على كلام في هذا المقطع. أعد المحاولة، أو اختر مقطعًا آخر من الشريط الزمني.",
+  "Dismiss": "تجاهل",
+  "Transcribing selected clip locally…": "جارٍ تفريغ المقطع المحدد محليًا…",
+  "Transcribing clip {index} of {total} locally…": "جارٍ تفريغ المقطع {index} من {total} محليًا…",
+  "Transcribe Selected Clip": "أنشئ ترجمات المقطع المحدد",
+  "Transcribe {count} Clips": "أنشئ ترجمات {count} مقاطع"
 }
