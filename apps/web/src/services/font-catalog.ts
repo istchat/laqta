@@ -2,6 +2,7 @@
 export const GOOGLE_FONT_SPECS: Readonly<Record<string, string>> = {
   "Abril Fatface": "Abril Fatface",
   "Alfa Slab One": "Alfa Slab One",
+  "Amiri": "Amiri:wght@400;700",
   "Anton": "Anton",
   "Archivo Black": "Archivo Black",
   "Bangers": "Bangers",
