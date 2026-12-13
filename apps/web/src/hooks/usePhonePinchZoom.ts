@@ -42,7 +42,6 @@ export function usePhonePinchZoom(
   enabled: boolean,
 ): void {
   const pendingZoomRef = useRef<number | null>(null);
-  const lastZoomCommitRef = useRef(0);
   const pinchRef = useRef<{
     distance: number;
     pixelsPerSecond: number;
@@ -120,10 +119,10 @@ export function usePhonePinchZoom(
         ruler.style.transformOrigin = "left top";
         ruler.style.transform = `scaleX(${applied})`;
       }
-      const scroller = scrollableInside(target.current);
-      if (scroller) {
+      const previewScroller = scrollableInside(target.current);
+      if (previewScroller) {
         const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
-        scroller.scrollLeft = timeAtMid * pinch.pixelsPerSecond * applied - pinch.midX;
+        previewScroller.scrollLeft = timeAtMid * pinch.pixelsPerSecond * applied - pinch.midX;
       }
       // Keep the moment under the fingers in place: the time at the midpoint
       // before the zoom stays at the midpoint after it.
