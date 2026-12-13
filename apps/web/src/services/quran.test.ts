@@ -28,7 +28,8 @@ describe("alignAyahs", () => {
   it("places every ayah inside the spoken span, in order, with no cuts", () => {
     const out = alignAyahs(AYAHS, SPANS);
     expect(out).toHaveLength(AYAHS.length);
-    expect(out[0].start).toBe(SPANS[0].start);
+    // The first verse starts where its own segment starts, not at the top of the file.
+    expect(out[0].start).toBe(SPANS[1].start);
     expect(out[out.length - 1].end).toBe(SPANS[SPANS.length - 1].end);
     for (let i = 0; i < out.length; i++) {
       expect(out[i].end).toBeGreaterThan(out[i].start);
@@ -38,11 +39,10 @@ describe("alignAyahs", () => {
     }
   });
 
-  it("gives a longer ayah more of the recitation than a short one", () => {
+  it("keeps matched verses in transcript order", () => {
     const out = alignAyahs(AYAHS, SPANS);
-    const d = (i: number) => out[i].end - out[i].start;
-    expect(d(1)).toBeGreaterThan(d(2)); // الحمد لله رب العالمين vs الرحمن الرحيم
-    expect(d(6)).toBeGreaterThan(d(2)); // the long last ayah
+    const starts = out.map((a) => a.start);
+    for (let i = 1; i < starts.length; i++) expect(starts[i]).toBeGreaterThanOrEqual(starts[i - 1]);
   });
 
   it("snaps boundaries to a pause the transcription heard", () => {
@@ -60,7 +60,38 @@ describe("alignAyahs", () => {
 
 describe("plain", () => {
   it("drops diacritics so two spellings compare", () => {
-    expect(plain("ٱلۡحَمۡدُ لِلَّهِ")).toBe("ٱلحمد لله");
+    expect(plain("ٱلۡحَمۡدُ لِلَّهِ")).toBe("الحمد لله"); // alef wasla folded
     expect(plain("  بسم   الله ")).toBe("بسم الله");
+  });
+});
+
+describe("alignAyahs with a repeating transcript", () => {
+  it("does not slide the verse order when the model repeats a phrase", () => {
+    const out = alignAyahs(AYAHS, SPANS);
+    // Verse 1 is the basmala and must land on the first basmala segment (13.3s),
+    // not on the repeat at 24.7s.
+    expect(out[0].start).toBe(SPANS[1].start);
+    expect(out[0].confident).toBe(true);
+    // Verse 2 is الحمد لله رب العالمين, heard at 19.1s.
+    expect(out[1].start).toBe(SPANS[2].start);
+    expect(out[1].confident).toBe(true);
+    // The repeat at 24.7s must not be taken as verse 1 again: no verse starts there
+    // except a verse that legitimately follows.
+    expect(out.filter((a) => a.start === SPANS[3].start && a.confident).length).toBeLessThanOrEqual(1);
+  });
+
+  it("flags a verse it could not match instead of guessing silently", () => {
+    const out = alignAyahs(AYAHS, SPANS);
+    const unsure = out.filter((a) => !a.confident);
+    expect(unsure.length).toBeGreaterThan(0);
+    // and the flag never lands on the ayah the transcript clearly contains
+    expect(out[1].confident).toBe(true);
+  });
+
+  it("keeps the verses contiguous so no cut opens between them", () => {
+    const out = alignAyahs(AYAHS, SPANS);
+    for (let i = 1; i < out.length; i++) expect(out[i].start).toBeCloseTo(out[i - 1].end, 5);
+    expect(out[0].start).toBe(SPANS[1].start);
+    expect(out[out.length - 1].end).toBe(SPANS[SPANS.length - 1].end);
   });
 });
