@@ -84,3 +84,7 @@
 .mobile-editor-sheet .mobile-sheet-heading > button { top: 0; height: 44px; min-height: 44px; min-width: 44px; padding: 0 8px; }
 .mobile-tools-search { height: 44px; min-height: 44px; }
 .mobile-editor-sheet .mobile-recent-tools > button { height: 44px; min-height: 44px; border-radius: 22px; }
+
+/* Safari home-indicator space under the phone tool dock */
+.mobile-tool-dock { height: calc(66px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.mobile-tool-dock.has-selection { height: calc(106px + env(safe-area-inset-bottom, 0px)); }
