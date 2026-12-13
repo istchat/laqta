@@ -4478,3 +4478,14 @@ button.workspace-track-badge:hover {
 
 .workspace-stock-grid.is-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .workspace-stock-grid.is-compact > button > span { height: 52px; }
+
+/* Track names truncate with an ellipsis rather than clipping mid-letter, and
+   get a little more room when the shell is mirrored and the badges come first. */
+.workspace-track-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[dir="rtl"] .editor-shell:not(.editor-compact) .workspace-track-name {
+  max-width: 104px;
+}

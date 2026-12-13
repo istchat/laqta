@@ -1513,7 +1513,9 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
           <div hidden={phone} style={{ width: headerWidth, height: (compact ? 44 : 26) + RENDER_STATUS_BAR_HEIGHT, paddingTop: RENDER_STATUS_BAR_HEIGHT }} className="bg-bg-1 border-b border-r border-border shrink-0">
             <TimelineRangeActions duration={project.timeline.duration} frameRate={project.settings.frameRate} />
           </div>
-          <div className="flex-1 overflow-hidden relative bg-bg-1">
+          {/* Time runs left to right in every editor, so the axis keeps its own direction
+              inside an RTL shell. The header column stays where the shell puts it. */}
+          <div dir="ltr" className="flex-1 overflow-hidden relative bg-bg-1">
             <div
               style={{
                 width: `${timelineDuration * pixelsPerSecond}px`,
@@ -1619,6 +1621,7 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
             data-testid="timeline-tracks-scroll"
             data-timeline-tool={tool}
             {...navTools.handlers}
+            dir="ltr"
             className="workspace-timeline-scroll flex-1 bg-background relative overflow-auto custom-scrollbar"
             onScroll={(e) => {
               setScrollX(e.currentTarget.scrollLeft);
