@@ -7,6 +7,7 @@ import { useTimelineStore } from "../../stores/timeline-store";
 import {
   downloadStockImage,
   searchStockImages,
+  type LicenseFilter,
   type StockImage,
   type StockImageOrigin,
 } from "../../services/stock-images";
@@ -32,6 +33,7 @@ export function StockImagesPanel() {
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
+  const [licenseFilter, setLicenseFilter] = useState<LicenseFilter>("commercial");
   const searchedQuery = useRef("nature");
   const searchRequest = useRef<AbortController | null>(null);
   const importRequest = useRef<AbortController | null>(null);
@@ -51,7 +53,7 @@ export function StockImagesPanel() {
       setFallbackReason("");
     }
     try {
-      const page = await searchStockImages(term, request.signal, offset);
+      const page = await searchStockImages(term, request.signal, offset, "openverse", licenseFilter);
       if (searchRequest.current !== request || request.signal.aborted) return;
       setFallbackReason(page.fallbackReason ?? "");
       setResults((previous) =>
@@ -64,7 +66,7 @@ export function StockImagesPanel() {
     } finally {
       if (searchRequest.current === request) setLoading(false);
     }
-  }, []);
+  }, [licenseFilter]);
 
   useEffect(() => {
     void runSearch("nature");
@@ -142,6 +144,14 @@ export function StockImagesPanel() {
           />
         </div>
       </form>
+      <div className="flex items-center gap-1.5" role="group" aria-label={t("Licence")}>
+        <Button size="sm" variant={licenseFilter === "commercial" ? "secondary" : "ghost"} aria-pressed={licenseFilter === "commercial"} onClick={() => setLicenseFilter("commercial")}>
+          {t("Commercial use only")}
+        </Button>
+        <Button size="sm" variant={licenseFilter === "all" ? "secondary" : "ghost"} aria-pressed={licenseFilter === "all"} onClick={() => setLicenseFilter("all")}>
+          {t("All licences")}
+        </Button>
+      </div>
       <p className="text-[11px] text-fg-muted">
         {t("Free images from Openverse and Wikimedia Commons. Check each licence and credit.")}
       </p>
@@ -185,6 +195,12 @@ export function StockImagesPanel() {
               <p className="text-[10px] text-fg-muted">
                 {ORIGIN_LABELS[item.origin]} · {item.credit.license}
               </p>
+              {!item.commercialUse && (
+                <p className="text-[10px] font-medium text-status-error">{t("Not allowed for commercial use")}</p>
+              )}
+              {item.shareAlike && (
+                <p className="text-[10px] text-fg-2">{t("Share-alike: derivatives must carry the same licence")}</p>
+              )}
               <div className="flex items-center gap-1">
                 <Button size="sm" variant="secondary" disabled={busy !== null || exporting || Boolean(lockedReason)} onClick={() => void addImage(item)}>
                   {busy === item.id ? t("Adding…") : t("Add")}

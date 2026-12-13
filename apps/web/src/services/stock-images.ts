@@ -9,6 +9,22 @@ import type { StockMediaSource } from "@openreel/core";
 
 export type StockImageOrigin = "openverse" | "wikimedia";
 
+/**
+ * Commercial use is the default, not a preference: the person publishing these images earns from
+ * the video they end up in, and a NonCommercial image inside a monetised video is a claim against
+ * their channel. "all" is available deliberately, and every item carries its own flags so the panel
+ * can say what the licence allows before the image is added.
+ */
+export type LicenseFilter = "commercial" | "all";
+
+/** NC and SA read off the licence name: "CC BY-NC-SA 2.0", "CC BY-SA 4.0", "CC0", "Public domain". */
+export function licenseFlags(license: string): { commercialUse: boolean; shareAlike: boolean } {
+  const text = license.toLowerCase();
+  const nonCommercial = /(^|[^a-z])nc([^a-z]|$)/.test(text) || /non-?commercial/.test(text);
+  const shareAlike = /(^|[^a-z])sa([^a-z]|$)/.test(text) || /share-?alike/.test(text);
+  return { commercialUse: !nonCommercial, shareAlike };
+}
+
 export interface StockImage {
   id: string;
   title: string;
@@ -17,6 +33,10 @@ export interface StockImage {
   width: number;
   height: number;
   origin: StockImageOrigin;
+  /** False for a NonCommercial licence: the card must say so before the image is added. */
+  commercialUse: boolean;
+  /** True for ShareAlike: derivatives must carry the same licence, which the credit states. */
+  shareAlike: boolean;
   credit: StockMediaSource;
 }
 
@@ -83,6 +103,7 @@ function parseOpenverseImage(value: unknown): StockImage | undefined {
   const downloadUrl = httpsUrl(item.url);
   if (!id || !downloadUrl) return;
   const thumbnailUrl = httpsUrl(item.thumbnail) ?? downloadUrl;
+  const credit = openverseCredit(item, title);
   return {
     id: `openverse:${id}`,
     title,
@@ -91,7 +112,8 @@ function parseOpenverseImage(value: unknown): StockImage | undefined {
     width: positive(item.width),
     height: positive(item.height),
     origin: "openverse",
-    credit: openverseCredit(item, title),
+    ...licenseFlags(credit.license),
+    credit,
   };
 }
 
@@ -99,12 +121,15 @@ async function searchOpenverse(
   query: string,
   signal: AbortSignal,
   offset: number,
+  filter: LicenseFilter = "commercial",
 ): Promise<StockImagePage> {
   const url = new URL("https://api.openverse.org/v1/images/");
   url.search = new URLSearchParams({
     q: query.trim().slice(0, 200) || "nature",
     page_size: String(OPENVERSE_PAGE_SIZE),
     page: String(Math.floor(Math.max(0, offset) / OPENVERSE_PAGE_SIZE) + 1),
+    // Openverse filters by what the licence permits; "commercial" excludes every NC image server-side.
+    license_type: filter === "commercial" ? "commercial,modification" : "all",
   }).toString();
   const response = await fetch(url, {
     signal,
@@ -147,6 +172,7 @@ function parseCommonsImage(value: unknown): StockImage | undefined {
   if (!pageUrl || !downloadUrl) return;
   const rawTitle = plainText(page.title, 300).replace(/^File:/, "");
   const title = rawTitle.replace(/\.[a-z0-9]{2,5}$/i, "") || "Untitled image";
+  const credit = commonsCredit(info, title, pageUrl);
   return {
     id: `wikimedia:${pageUrl}`,
     title,
@@ -155,7 +181,8 @@ function parseCommonsImage(value: unknown): StockImage | undefined {
     width: positive(info.width),
     height: positive(info.height),
     origin: "wikimedia",
-    credit: commonsCredit(info, title, pageUrl),
+    ...licenseFlags(credit.license),
+    credit,
   };
 }
 
@@ -210,18 +237,21 @@ export async function searchStockImages(
   signal: AbortSignal,
   offset = 0,
   preferred: StockImageOrigin = "openverse",
+  filter: LicenseFilter = "commercial",
 ): Promise<StockImagePage> {
-  if (preferred === "wikimedia") return searchCommons(query, signal, offset);
+  const allowed = (page: StockImagePage): StockImagePage => ({
+    ...page,
+    items: filter === "commercial" ? page.items.filter((item) => item.commercialUse) : page.items,
+  });
+  if (preferred === "wikimedia") return allowed(await searchCommons(query, signal, offset));
   try {
-    const page = await searchOpenverse(query, signal, offset);
+    const page = allowed(await searchOpenverse(query, signal, offset, filter));
     if (page.items.length > 0) return page;
-    const fallback = await searchCommons(query, signal, offset);
-    return { ...fallback, fallbackReason: "empty" };
+    return { ...allowed(await searchCommons(query, signal, offset)), fallbackReason: "empty" };
   } catch (cause) {
     if (signal.aborted) throw cause;
     try {
-      const fallback = await searchCommons(query, signal, offset);
-      return { ...fallback, fallbackReason: "unreachable" };
+      return { ...allowed(await searchCommons(query, signal, offset)), fallbackReason: "unreachable" };
     } catch (fallbackCause) {
       if (signal.aborted) throw fallbackCause;
       throw new Error(
@@ -266,5 +296,9 @@ export async function downloadStockImage(
 /** The credit line kept on the imported media item, so the licence travels with the picture. */
 export function stockImageCreditText(item: StockImage): string {
   const { credit } = item;
-  return `${credit.title} — ${credit.creator}\n${credit.pageUrl}\n${credit.license}${credit.licenseUrl ? ` · ${credit.licenseUrl}` : ""}`;
+  const obligations = [
+    item.commercialUse ? "" : "NOT FOR COMMERCIAL USE",
+    item.shareAlike ? "SHARE-ALIKE: derivatives must carry the same licence" : "",
+  ].filter(Boolean);
+  return `${credit.title} — ${credit.creator}\n${credit.pageUrl}\n${credit.license}${credit.licenseUrl ? ` · ${credit.licenseUrl}` : ""}${obligations.length ? `\n${obligations.join(" · ")}` : ""}`;
 }

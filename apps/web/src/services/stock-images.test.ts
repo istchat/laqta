@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloadStockImage, searchStockImages } from "./stock-images";
+import { downloadStockImage, licenseFlags, searchStockImages, stockImageCreditText } from "./stock-images";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -63,10 +63,13 @@ describe("image search without a credential", () => {
       id: "openverse:abc",
       origin: "openverse",
       downloadUrl: "https://live.staticflickr.com/1/mosque_b.jpg",
+      commercialUse: true,
+      shareAlike: true,
       credit: { provider: "openverse", license: "CC BY-SA 4.0", creator: "A Photographer (flickr)" },
     });
     const firstCall = fetchMock.mock.calls[0] as unknown as [URL];
     expect(String(firstCall[0])).toContain("api.openverse.org");
+    expect(String(firstCall[0])).toContain("license_type=commercial");
   });
 
   it("falls back to Wikimedia Commons when Openverse fails, and says why", async () => {
@@ -111,6 +114,39 @@ describe("image search without a credential", () => {
   });
 });
 
+describe("licence gate", () => {
+  const nc = (id = "nc1") => openverseResult(id, { license: "by-nc-sa", license_version: "2.0", title: "NC photo" });
+  const cc0 = (id = "cc0") => openverseResult(id, { license: "cc0", license_version: "1.0", title: "CC0 photo" });
+
+  it("reads NC and SA off the licence name", () => {
+    expect(licenseFlags("CC BY-NC-SA 2.0")).toEqual({ commercialUse: false, shareAlike: true });
+    expect(licenseFlags("CC BY-SA 4.0")).toEqual({ commercialUse: true, shareAlike: true });
+    expect(licenseFlags("CC0")).toEqual({ commercialUse: true, shareAlike: false });
+    expect(licenseFlags("Public domain")).toEqual({ commercialUse: true, shareAlike: false });
+  });
+
+  it("drops NonCommercial images from the default search", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => json({ results: [nc(), cc0()], page_count: 1 })));
+    const page = await searchStockImages("mosque", new AbortController().signal);
+    expect(page.items.map((item) => item.title)).toEqual(["CC0 photo"]);
+    expect(page.items.every((item) => item.commercialUse)).toBe(true);
+  });
+
+  it("keeps NonCommercial images only when all licences are asked for, and flags them", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => json({ results: [nc(), cc0()], page_count: 1 })));
+    const page = await searchStockImages("mosque", new AbortController().signal, 0, "openverse", "all");
+    expect(page.items).toHaveLength(2);
+    expect(page.items[0]).toMatchObject({ commercialUse: false, shareAlike: true });
+  });
+
+  it("states the obligation in the credit that travels onto the media item", () => {
+    const item = { id: "openverse:nc1", title: "NC photo", thumbnailUrl: "https://x.test/t.jpg", downloadUrl: "https://x.test/i.jpg", width: 1, height: 1, origin: "openverse" as const, commercialUse: false, shareAlike: true, credit: { provider: "openverse" as const, id: "nc1", title: "NC photo", creator: "A", pageUrl: "https://x.test/1", license: "CC BY-NC-SA 2.0" } };
+    const text = stockImageCreditText(item);
+    expect(text).toContain("NOT FOR COMMERCIAL USE");
+    expect(text).toContain("SHARE-ALIKE");
+  });
+});
+
 describe("image download", () => {
   const item = {
     id: "openverse:abc",
@@ -120,6 +156,8 @@ describe("image download", () => {
     width: 1024,
     height: 683,
     origin: "openverse" as const,
+    commercialUse: true,
+    shareAlike: false,
     credit: { provider: "openverse" as const, id: "abc", title: "Mosque at dusk", creator: "A", pageUrl: "https://x.test/1", license: "CC BY 4.0" },
   };
 

@@ -1240,5 +1240,11 @@
   "The image source did not return an image.": "مصدر الصورة لم يُرجع صورة.",
   "This image exceeds the 40 MB limit. Choose another one.": "حجم هذه الصورة يتجاوز 40 ميجابايت. اختر صورة أخرى.",
   "The image download was empty. Try again.": "تنزيل الصورة كان فارغًا. حاول مرة أخرى.",
-  "Free media": "وسائط مجانية"
+  "Free media": "وسائط مجانية",
+  "Licence": "الترخيص",
+  "Commercial use only": "الاستخدام التجاري فقط",
+  "All licences": "كل التراخيص",
+  "Not allowed for commercial use": "غير مسموح للاستخدام التجاري",
+  "Share-alike: derivatives must carry the same licence": "شارك بالمثل: يجب أن تحمل الأعمال المشتقة الترخيص نفسه",
+  "No commercially licensed images found. Try another search.": "لا توجد صور بترخيص يسمح بالاستخدام التجاري. جرّب بحثًا آخر."
 }
