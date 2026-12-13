@@ -53,6 +53,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { useProjectStore } from "../../stores/project-store";
 import { useTimelineStore, ZOOM_PRESETS } from "../../stores/timeline-store";
 import { useCompactEditor } from "../../hooks/useCompactEditor";
+import { usePhonePinchZoom } from "../hooks/usePhonePinchZoom";
 import { usePhoneEditor } from "../../hooks/usePhoneEditor";
 import { usePhoneTimeline } from "./mobile/usePhoneTimeline";
 import { phoneTrackLayout, phoneKeyframesHeight, phoneDecorationScroll } from "./mobile/mobile-timeline-layout";
@@ -321,6 +322,7 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
   const timelineInset = phone ? viewportWidth / 2 : 0;
   const scrollX = viewportScrollX - timelineInset;
   const onPhoneScroll = usePhoneTimeline(phone, tracksRef, pixelsPerSecond, viewportWidth);
+  usePhonePinchZoom(tracksRef, phone);
   const [phoneTrackScale, setPhoneTrackScale] = useState(1);
 
   const getTrackHeight = useCallback((id: string, type?: string, name?: string) => {

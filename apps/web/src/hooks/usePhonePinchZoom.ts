@@ -1,0 +1,83 @@
+import { useEffect, useRef } from "react";
+import { useTimelineStore, ZOOM_PRESETS } from "../stores/timeline-store";
+
+/**
+ * Two-finger pinch zoom for the phone timeline.
+ *
+ * Without this, a pinch on the timeline is a browser page zoom: the shell scales
+ * under the editor and the whole app looks broken. We handle the gesture here,
+ * turn it into timeline zoom around the pinch midpoint, and stop the page from
+ * zooming while two fingers are down. One finger keeps scrolling and dragging.
+ */
+export function usePhonePinchZoom(
+  target: React.RefObject<HTMLElement | null>,
+  enabled: boolean,
+): void {
+  const pinchRef = useRef<{
+    distance: number;
+    pixelsPerSecond: number;
+    scrollLeft: number;
+    midX: number;
+  } | null>(null);
+
+  useEffect(() => {
+    const element = target.current;
+    if (!enabled || !element) return;
+
+    const distanceBetween = (touches: TouchList): number => {
+      const [a, b] = [touches[0], touches[1]];
+      return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 2) return;
+      const { pixelsPerSecond } = useTimelineStore.getState();
+      const rect = element.getBoundingClientRect();
+      const midX =
+        (event.touches[0].clientX + event.touches[1].clientX) / 2 - rect.left;
+      pinchRef.current = {
+        distance: distanceBetween(event.touches),
+        pixelsPerSecond,
+        scrollLeft: element.scrollLeft,
+        midX,
+      };
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      const pinch = pinchRef.current;
+      if (!pinch) return;
+      if (event.touches.length !== 2) {
+        pinchRef.current = null;
+        return;
+      }
+      // Stop the page from zooming or scrolling under the editor.
+      event.preventDefault();
+      const ratio = distanceBetween(event.touches) / Math.max(1, pinch.distance);
+      const next = Math.min(
+        ZOOM_PRESETS.MAX,
+        Math.max(ZOOM_PRESETS.MIN, pinch.pixelsPerSecond * ratio),
+      );
+      const { setZoom } = useTimelineStore.getState();
+      setZoom(next);
+      // Keep the moment under the fingers in place: the time at the midpoint
+      // before the zoom stays at the midpoint after it.
+      const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
+      element.scrollLeft = timeAtMid * next - pinch.midX;
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (event.touches.length < 2) pinchRef.current = null;
+    };
+
+    element.addEventListener("touchstart", onTouchStart, { passive: true });
+    element.addEventListener("touchmove", onTouchMove, { passive: false });
+    element.addEventListener("touchend", onTouchEnd, { passive: true });
+    element.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    return () => {
+      element.removeEventListener("touchstart", onTouchStart);
+      element.removeEventListener("touchmove", onTouchMove);
+      element.removeEventListener("touchend", onTouchEnd);
+      element.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [enabled, target]);
+}
