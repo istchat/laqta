@@ -147,11 +147,11 @@ export function WorkspaceTextPanel({
         value={tab}
         onChange={value => { setTab(value); if (phone && value === "captions") useEditorWorkspaceStore.getState().setMobileCaptionsOpen(true); }}
         options={[
-          { value: "text", label: "Text" },
-          { value: "captions", label: "Captions" },
-          { value: "transcript", label: "Transcript" },
+          { value: "text", label: t("Text") },
+          { value: "captions", label: t("Captions") },
+          { value: "transcript", label: t("Transcript") },
           { value: "qc", label: <span title={t("Caption QC: reading speed, rows, durations, gaps")}>QC</span> },
-          { value: "saved", label: "Saved styles" },
+          { value: "saved", label: t("Saved styles") },
         ]}
       />
       <ScrollArea
@@ -177,7 +177,7 @@ export function WorkspaceTextPanel({
                 <span className="workspace-add-text-shortcut" aria-hidden="true">T</span>
               </Button>
               <div className="workspace-library-label">
-                <span>TITLES</span>
+                <span>{t("TITLES")}</span>
                 <Button variant="ghost" onClick={() => setShowAll(!showAll)}>
                   {showAll ? t("Show less") : t("See all")}
                 </Button>
@@ -202,7 +202,7 @@ export function WorkspaceTextPanel({
                 ))}
               </div>
               <div className="workspace-library-label">
-                <span>LOWER THIRDS</span>
+                <span>{t("LOWER THIRDS")}</span>
               </div>
               <div className="workspace-title-grid">
                 {LOWER_THIRD_PRESETS.map((preset) => (

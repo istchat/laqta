@@ -4,11 +4,13 @@ import { cn } from "@openreel/ui";
 import { TextPresetPreview, type PreviewLine } from "../TextPresetPreview";
 import { getReferenceCaptionStyle } from "./reference-caption-style";
 import { useT } from "@openreel/i18n/react";
+import { translateNow } from "@openreel/i18n/translate";
 
 export const CAPTION_SAMPLE = "Words that stick";
 
 export function captionStyleLabel(id: string): string {
-  return id === "pop-words" ? "Pop words" : id === "default" ? "Classic" : id[0].toUpperCase() + id.slice(1).replaceAll("-", " ");
+  const english = id === "pop-words" ? "Pop words" : id === "default" ? "Classic" : id[0].toUpperCase() + id.slice(1).replaceAll("-", " ");
+  return translateNow(english);
 }
 
 /** The text style a caption preset actually produces: the authored reference style when the workspace applies it, else the subtitle preset. */
