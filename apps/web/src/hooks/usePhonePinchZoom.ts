@@ -27,7 +27,7 @@ export function usePhonePinchZoom(
   enabled: boolean,
 ): void {
   const pendingZoomRef = useRef<number | null>(null);
-  const zoomFrameRef = useRef<number | null>(null);
+  const lastZoomCommitRef = useRef(0);
   const pinchRef = useRef<{
     distance: number;
     pixelsPerSecond: number;
@@ -90,17 +90,13 @@ export function usePhonePinchZoom(
         ZOOM_PRESETS.MAX,
         Math.max(ZOOM_PRESETS.MIN, pinch.pixelsPerSecond * ratio),
       );
-      // One zoom commit per frame: a 50-event gesture was 50 full project
-      // renders, which is what made pinch cost as much as a drag used to.
+      // Every zoom commit re-renders the whole timeline, so during the gesture
+      // we commit at most every 100ms and always land the final value on release.
       pendingZoomRef.current = next;
-      if (zoomFrameRef.current === null) {
-        zoomFrameRef.current = requestAnimationFrame(() => {
-          zoomFrameRef.current = null;
-          const zoom = pendingZoomRef.current;
-          if (zoom === null) return;
-          pendingZoomRef.current = null;
-          useTimelineStore.getState().setZoom(zoom);
-        });
+      const now = performance.now();
+      if (now - lastZoomCommitRef.current >= 100) {
+        lastZoomCommitRef.current = now;
+        useTimelineStore.getState().setZoom(next);
       }
       // Keep the moment under the fingers in place: the time at the midpoint
       // before the zoom stays at the midpoint after it.
@@ -110,13 +106,19 @@ export function usePhonePinchZoom(
     };
 
     const onTouchEnd = (event: TouchEvent) => {
-      if (event.touches.length < 2) pinchRef.current = null;
+      if (event.touches.length >= 2) return;
+      pinchRef.current = null;
+      const pending = pendingZoomRef.current;
+      if (pending !== null) {
+        pendingZoomRef.current = null;
+        useTimelineStore.getState().setZoom(pending);
+      }
     };
 
     attach();
     return () => {
       if (retry !== null) cancelAnimationFrame(retry);
-      if (zoomFrameRef.current !== null) cancelAnimationFrame(zoomFrameRef.current);
+
       if (!element) return;
       element.removeEventListener("touchstart", onTouchStart);
       element.removeEventListener("touchmove", onTouchMove);
