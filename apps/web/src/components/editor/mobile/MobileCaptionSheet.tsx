@@ -40,7 +40,7 @@ export function MobileCaptionSheet({ open, onOpenChange, controls: c, manualEdit
   const manualBusy = useRef(false);
   const android = /Android/i.test(navigator.userAgent);
   const busy = c.workerState === "loading" || c.isTranscribing || c.isAdding || addingManual;
-  const language = WHISPER_LANGUAGES.find(item => item.code === c.selectedLanguage)?.name ?? c.selectedLanguage;
+  const language = t(WHISPER_LANGUAGES.find(item => item.code === c.selectedLanguage)?.name ?? c.selectedLanguage);
   const addManual = async () => {
     const text = manualDraft.trim(), store = useProjectStore.getState(), timeline = useTimelineStore.getState();
     if (!text || busy || manualBusy.current || timeline.playbackLockedReason || useUIStore.getState().exportState.isExporting) return;
@@ -74,7 +74,7 @@ export function MobileCaptionSheet({ open, onOpenChange, controls: c, manualEdit
           {mode === "auto" ? <>
             <Popover><PopoverTrigger asChild><Button variant="secondary" className="mobile-caption-language" aria-label={t("Caption language and model options")}><span>{t("Spoken language")}</span><span>{language} ›</span></Button></PopoverTrigger>
               <PopoverContent className="mobile-caption-options" align="center" collisionPadding={16}>
-                <label>{t("Spoken language")}<Select value={c.selectedLanguage} onValueChange={c.setSelectedLanguage} disabled={busy}><SelectTrigger aria-label={t("Caption language")}><SelectValue/></SelectTrigger><SelectContent>{WHISPER_LANGUAGES.map(item => <SelectItem key={item.code} value={item.code}>{item.name}</SelectItem>)}</SelectContent></Select></label>
+                <label>{t("Spoken language")}<Select value={c.selectedLanguage} onValueChange={c.setSelectedLanguage} disabled={busy}><SelectTrigger aria-label={t("Caption language")}><SelectValue/></SelectTrigger><SelectContent>{WHISPER_LANGUAGES.map(item => <SelectItem key={item.code} value={item.code}>{t(item.name)}</SelectItem>)}</SelectContent></Select></label>
                 <label>{t("Local caption model")}<Select value={c.selectedModel} onValueChange={c.handleModelChange} disabled={busy}><SelectTrigger aria-label={t("Local caption model")}><SelectValue/></SelectTrigger><SelectContent>{Object.entries(WHISPER_MODELS).map(([id, model]) => <SelectItem key={id} value={id}>{t(model.label)}</SelectItem>)}</SelectContent></Select></label>
                 <p>{c.modelStatus}</p>
                 {c.workerState === "idle" && <Button variant="secondary" disabled={busy} onClick={() => void c.handlePrepareModel()}>{t("Download")} {WHISPER_MODELS[c.selectedModel].shortLabel}</Button>}
