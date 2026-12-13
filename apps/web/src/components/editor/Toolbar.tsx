@@ -36,6 +36,7 @@ import { toast } from "../../stores/notification-store";
 import { useAnalytics, AnalyticsEvents } from "../../hooks/useAnalytics";
 import { useT } from "@openreel/i18n/react";
 import { translateNow } from "@openreel/i18n/translate";
+import LaqtaMark from "../brand/LaqtaMark";
 
 // Dialogs that only open on demand stay out of the editor chunk (bundle-budgets.json).
 // Settings (API keys, MCP, watch folders, render cache) is not a first-paint feature: its chunk loads the first time it opens.
@@ -305,7 +306,7 @@ export const Toolbar: React.FC = () => {
           state={exportState} disabled={false} compact onOpen={openExportDialog} onCancel={handleCancelExport} onDismissError={resetError} />}
         menu={<EditorMenuBar onExport={openExportDialog} onQuickExport={handleQuickExport} onCompress={() => setIsCompressOpen(true)}/>}
       /> : <><ProjectSwitcher trigger={<ShadcnButton variant="ghost" className="workspace-brand p-0 h-auto" aria-label={t("Project menu")}>
-        <img src={`${import.meta.env.BASE_URL}icons/editor-reel.svg`} alt="" />OpenReel
+        <LaqtaMark />لقطة
       </ShadcnButton>} />
       <EditorMenuBar onExport={openExportDialog} onQuickExport={handleQuickExport} onCompress={() => setIsCompressOpen(true)} />
       <div className="workspace-project">

@@ -184,7 +184,8 @@
   line-height: normal;
   padding-right: 6px;
 }
-.workspace-brand img {
+.workspace-brand img,
+.workspace-brand svg {
   width: 22px;
   height: 22px;
 }

@@ -1,11 +1,11 @@
 {
-  "name": "OpenReel",
-  "short_name": "OpenReel",
-  "description": "Professional browser-based video, audio, and photo editing application",
+  "name": "لقطة",
+  "short_name": "لقطة",
+  "description": "لقطة — محرر فيديو في المتصفح",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1C1C1E",
-  "theme_color": "#3b82f6",
+  "theme_color": "#10b981",
   "orientation": "landscape",
   "icons": [
     {
@@ -27,6 +27,9 @@
       "purpose": "maskable"
     }
   ],
-  "categories": ["productivity", "utilities"],
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "prefer_related_applications": false
 }
