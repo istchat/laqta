@@ -1,3 +1,4 @@
+import { projectDisplayName } from "@openreel/i18n";
 import { useRef } from "react";
 import {
   Button, Dialog, DialogContent, DialogTitle, Popover, PopoverContent,
@@ -69,7 +70,7 @@ export function MobileExportSheet({ open, onOpenChange, settings, onSettingsChan
         <div className="mobile-export-content">
           <div className="mobile-export-summary">
             <div className="mobile-export-thumbnail">{preview?.thumbnailUrl ? <img src={preview.thumbnailUrl} alt={t("Project preview")}/> : <MobileEditorIcon name="play" size={24}/>}</div>
-            <div><div className="mobile-export-name">{project.name || t("Untitled project")}</div><div className="mobile-export-meta">{time} · {ratioLabel(settings.width, settings.height)} · ~{size}{section === "range" ? t(" · In/Out") : ""}</div></div>
+            <div><div className="mobile-export-name">{projectDisplayName(project.name) || t("Untitled project")}</div><div className="mobile-export-meta">{time} · {ratioLabel(settings.width, settings.height)} · ~{size}{section === "range" ? t(" · In/Out") : ""}</div></div>
           </div>
           <div className="mobile-export-field"><span>{t("Resolution")}</span>
             <ToggleGroup type="single" value={resolution ? String(resolution) : "custom"} aria-label={t("Resolution")} className="mobile-export-segmented" onValueChange={value => {
@@ -81,12 +82,12 @@ export function MobileExportSheet({ open, onOpenChange, settings, onSettingsChan
           </div>
           <div className="mobile-export-field"><span>{t("Frame rate")}</span>
             <ToggleGroup type="single" value={String(settings.frameRate)} aria-label={t("Frame rate")} className="mobile-export-segmented" onValueChange={value => { if (value) onSettingsChange({ frameRate: Number(value), keyframeInterval: Math.round(Number(value) * 2) }); }}>
-              <ToggleGroupItem value="30">30 fps</ToggleGroupItem><ToggleGroupItem value="60">60 fps</ToggleGroupItem>
-              {![30, 60].includes(settings.frameRate) && <ToggleGroupItem value={String(settings.frameRate)}>{settings.frameRate} fps</ToggleGroupItem>}
+              <ToggleGroupItem value="30">{t("30 fps")}</ToggleGroupItem><ToggleGroupItem value="60">{t("60 fps")}</ToggleGroupItem>
+              {![30, 60].includes(settings.frameRate) && <ToggleGroupItem value={String(settings.frameRate)}>{t("{value} fps", { value: settings.frameRate })}</ToggleGroupItem>}
             </ToggleGroup>
           </div>
-          {error && <p role="alert" className="mobile-export-error">{error}</p>}
-          {adjustment && <p role="alert" className="mobile-export-notice">{t("Browser safety limits:")} {adjustment.width}×{adjustment.height} · {adjustment.frameRate} fps.</p>}
+          {error && <p role="alert" className="mobile-export-error">{t(error)}</p>}
+          {adjustment && <p role="alert" className="mobile-export-notice">{t("Browser safety limits:")} {adjustment.width}×{adjustment.height} · {adjustment.frameRate} {t("fps")}</p>}
           {nativeEncoderRequired && <div className="mobile-export-notice"><p>{t("ProRes, transparency and high bit depth require the desktop encoder.")}</p>{fallbackAcknowledged ? <p>{t("Will export H.264 without transparency.")}</p> : <Button variant="secondary" onClick={onAcknowledgeFallback}>{t("Use H.264 without transparency")}</Button>}</div>}
           <Button className="mobile-export-primary" disabled={disabled} onClick={onExport}>{checking ? t("Checking encoder…") : delivery === "file" ? t("Choose a file location") : t("Save to device")}</Button>
           {onAddToQueue && <Button variant="secondary" className="mobile-export-queue" disabled={disabled} onClick={onAddToQueue}>{t("Add to queue")}</Button>}

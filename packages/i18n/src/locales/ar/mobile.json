@@ -1,7 +1,10 @@
 {
   " · In/Out": " · دخول/خروج",
+  "30 fps": "30 إطار/ث",
+  "60 fps": "60 إطار/ث",
   "AI assist": "مساعدة الذكاء الاصطناعي",
   "AI conversation and edit results": "محادثة الذكاء الاصطناعي ونتائج التعديل",
+  "Add a clip, text, or graphics to the timeline before exporting.": "أضف مقطعًا أو نصًا أو رسمًا إلى الشريط الزمني قبل التصدير.",
   "Add caption at playhead": "أضف ترجمة عند المؤشر",
   "Add captions to timeline": "أضف الترجمات إلى الشريط الزمني",
   "Add to queue": "أضف إلى قائمة الانتظار",
@@ -109,7 +112,9 @@
   "Will export H.264 without transparency.": "سيُصدَّر H.264 بدون شفافية.",
   "clip": "مقطع",
   "clips": "مقاطع",
+  "fps": "إطار/ث",
   "fps ·": "إطار/ث ·",
   "preset": "إعداد مسبق",
-  "will use the new file (": "سيستخدم الملف الجديد ("
+  "will use the new file (": "سيستخدم الملف الجديد (",
+  "{value} fps": "{value} إطار/ث"
 }
