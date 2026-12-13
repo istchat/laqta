@@ -28,6 +28,16 @@
 .editor-phone[data-platform="android"] .mobile-clip-back { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
 .mobile-editor-sheet-scrim { background: rgb(0 0 0 / .55); }
 .mobile-editor-sheet { --mobile-sheet-top: calc(200px + env(safe-area-inset-top, 0px)); position: fixed; inset: var(--mobile-sheet-top) 0 0; width: 100%; max-width: none; height: auto; max-height: none; transform: none; display: flex; flex-direction: column; gap: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); border: 0; border-radius: 14px 14px 0 0; background: #1c1d21; color: #e8e9ec; font: 14px -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; letter-spacing: normal; outline: none; box-shadow: 0 -10px 30px rgb(0 0 0 / .4); }
+/* The sheet is a Radix dialog: the primitive's own placement utilities set a
+   physical right: 50%, which pushed a full-width sheet half off the screen
+   (measured at x=-195 on a 390 viewport). Pin both inline sides here. */
+.mobile-editor-sheet.mobile-editor-sheet {
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  transform: none;
+}
 .mobile-editor-sheet .mobile-sheet-grabber { flex-shrink: 0; display: flex; justify-content: center; padding-top: 8px; }
 .mobile-sheet-grabber > span { width: 36px; height: 5px; border-radius: 3px; background: #4a4d55; }
 .mobile-editor-sheet .mobile-sheet-heading { display: flex; align-items: center; justify-content: center; position: relative; padding: 8px 16px 12px; flex-shrink: 0; }

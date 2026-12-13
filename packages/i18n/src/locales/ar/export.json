@@ -1,11 +1,14 @@
 {
   " · {frameRate} fps": " · {frameRate} إطار/ث",
+  "Add to queue": "أضف إلى قائمة الانتظار",
   "Audio": "صوت",
   "Cancel": "إلغاء",
   "Entire timeline": "الشريط الزمني كله",
   "Export preset": "إعداد تصدير مسبق",
+  "Frame rate": "معدل الإطارات",
   "Max": "الأقصى",
   "None": "بلا",
+  "Resolution": "الدقة",
   "Sequence": "تسلسل",
   "Testing...": "جارٍ الاختبار...",
   "Video": "فيديو"

@@ -1,5 +1,6 @@
 {
   "AI base URL": "عنوان URL الأساسي",
+  "AI conversation and edit results": "محادثة الذكاء الاصطناعي ونتائج التعديل",
   "AI model ID": "معرّف النموذج",
   "API key": "مفتاح API",
   "Base URL": "عنوان URL الأساسي",
@@ -7,7 +8,12 @@
   "Clip": "مقطع",
   "Done": "تم",
   "Export preset": "إعداد تصدير مسبق",
+  "Go to this edit": "انتقل إلى هذا التعديل",
+  "Kept": "محتفظ به",
   "Model ID": "معرّف النموذج",
   "Relink": "إعادة ربط",
-  "Session API key": "مفتاح API للجلسة"
+  "Send": "إرسال",
+  "Session API key": "مفتاح API للجلسة",
+  "Undo all": "تراجع عن الكل",
+  "Undo all edits in the last AI turn": "تراجع عن كل تعديلات آخر جولة للذكاء الاصطناعي"
 }

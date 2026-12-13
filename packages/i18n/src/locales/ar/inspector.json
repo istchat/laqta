@@ -1,5 +1,6 @@
 {
   "Add": "إضافة",
+  "Adding captions…": "جارٍ إضافة الترجمات…",
   "All": "الكل",
   "Apply": "تطبيق",
   "Applying...": "جارٍ التطبيق...",
@@ -7,12 +8,15 @@
   "Beat-Synced Auto-Edit": "تحرير تلقائي متزامن مع النبض",
   "Blur": "تمويه",
   "Cancel": "إلغاء",
+  "Caption language": "لغة الترجمة",
+  "Caption style": "نمط الترجمة",
   "Clip": "مقطع",
   "Copy": "نسخ",
   "Crop": "قص",
   "Cross dissolve": "تلاشٍ متقاطع",
   "Default transition": "الانتقال الافتراضي",
   "Delete": "حذف",
+  "Download": "تنزيل",
   "Duplicate": "تكرار",
   "Edit": "تحرير",
   "Enhance": "تحسين",
@@ -45,6 +49,7 @@
   "Set as default": "تعيين كافتراضي",
   "Source": "المصدر",
   "Speed": "السرعة",
+  "Style": "النمط",
   "Template category": "فئة القالب",
   "Templates": "القوالب",
   "Text": "نص",
@@ -56,5 +61,7 @@
   "Video": "فيديو",
   "Width": "العرض",
   "applied": "مطبَّق",
+  "clip": "مقطع",
+  "clips": "مقاطع",
   "of": "من"
 }
