@@ -7,6 +7,16 @@
    All values are CSS variables. Components use Tailwind utilities
    that map to these via tailwind.config.js.
    ============================================================ */
+/* Laqta: Cairo (SIL OFL 1.1, see public/fonts/Cairo-OFL.txt) carries Arabic.
+   Subset to Latin + Arabic blocks, variable weight 200-1000. */
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic-var.woff2") format("woff2");
+}
+
 @layer base {
   :root {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -251,4 +261,15 @@
   z-index: 100;
   pointer-events: none;
   font-weight: 500;
+}
+
+/* Arabic reads in Cairo, with Inter kept behind it for Latin fallback. */
+html[lang="ar"],
+html[dir="rtl"] {
+  font-family: "Cairo", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+html[lang="ar"] .font-mono,
+html[dir="rtl"] .font-mono {
+  font-family: "Inter", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
