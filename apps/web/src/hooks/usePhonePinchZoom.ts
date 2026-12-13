@@ -120,6 +120,7 @@ export function usePhonePinchZoom(
       const applied = next / pinch.pixelsPerSecond;
       if (pinch.lanes) {
         pinch.lanes.style.transformOrigin = "left top";
+        pinch.lanes.style.willChange = "transform";
         pinch.lanes.style.transform = `scaleX(${applied})`;
       }
       if (pinch.ruler) {
@@ -142,7 +143,7 @@ export function usePhonePinchZoom(
       const pending = pendingZoomRef.current;
       pendingZoomRef.current = null;
       const clearPreview = () => {
-        if (pinch?.lanes) pinch.lanes.style.transform = "";
+        if (pinch?.lanes) { pinch.lanes.style.transform = ""; pinch.lanes.style.willChange = ""; }
         if (pinch?.ruler) pinch.ruler.style.transform = "";
       };
       if (pending === null || !pinch || pending === pinch.pixelsPerSecond) {
