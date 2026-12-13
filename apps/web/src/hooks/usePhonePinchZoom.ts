@@ -49,6 +49,7 @@ export function usePhonePinchZoom(
     const onTouchStart = (event: TouchEvent) => {
       if (event.touches.length !== 2) return;
       const { pixelsPerSecond } = useTimelineStore.getState();
+      if (!element) return;
       const rect = element.getBoundingClientRect();
       const midX =
         (event.touches[0].clientX + event.touches[1].clientX) / 2 - rect.left;
@@ -81,7 +82,8 @@ export function usePhonePinchZoom(
       // Keep the moment under the fingers in place: the time at the midpoint
       // before the zoom stays at the midpoint after it.
       const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
-      element.scrollLeft = timeAtMid * next - pinch.midX;
+      const scroller = target.current;
+      if (scroller) scroller.scrollLeft = timeAtMid * next - pinch.midX;
     };
 
     const onTouchEnd = (event: TouchEvent) => {
