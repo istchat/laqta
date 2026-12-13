@@ -24,6 +24,18 @@ function lanesInside(root: HTMLElement | null): HTMLElement | null {
   return first.parentElement;
 }
 
+function scrollablesInside(root: HTMLElement | null): HTMLElement[] {
+  if (!root) return [];
+  const found: HTMLElement[] = [];
+  root.querySelectorAll<HTMLElement>("*").forEach((node) => {
+    const style = getComputedStyle(node);
+    const scrollsX = node.scrollWidth > node.clientWidth + 1 && style.overflowX !== "visible";
+    const scrollsY = node.scrollHeight > node.clientHeight + 1 && style.overflowY !== "visible";
+    if (scrollsX || scrollsY) found.push(node);
+  });
+  return found;
+}
+
 function scrollableInside(root: HTMLElement | null): HTMLElement | null {
   if (!root) return null;
   let best: HTMLElement | null = null;
@@ -50,9 +62,7 @@ export function usePhonePinchZoom(
     lanes: HTMLElement | null;
     ruler: HTMLElement | null;
     scroller: HTMLElement | null;
-    scrollerOverflow: string;
-    scrollerScrollLeft: number;
-    scrollerScrollTop: number;
+    locked: Array<{ el: HTMLElement; overflow: string; left: number; top: number }>;
   } | null>(null);
 
   useEffect(() => {
@@ -99,14 +109,17 @@ export function usePhonePinchZoom(
         lanes: lanesInside(element),
         ruler: element.querySelector<HTMLElement>(".workspace-time-ruler"),
         scroller,
-        scrollerOverflow: scroller?.style.overflow ?? "",
-        scrollerScrollLeft: scroller?.scrollLeft ?? 0,
-        scrollerScrollTop: scroller?.scrollTop ?? 0,
+        locked: scrollablesInside(element).map((node) => ({
+          el: node,
+          overflow: node.style.overflow,
+          left: node.scrollLeft,
+          top: node.scrollTop,
+        })),
       };
       // The browser starts a native pan before our first touchmove; left alone it
       // scrolls under the gesture, and every scroll re-renders the timeline. That
       // was the 20+ long tasks per pinch.
-      if (scroller) scroller.style.overflow = "hidden";
+      pinchRef.current.locked.forEach(({ el }) => { el.style.overflow = "hidden"; });
     };
 
     const onTouchMove = (event: TouchEvent) => {
@@ -155,11 +168,11 @@ export function usePhonePinchZoom(
       const clearPreview = () => {
         if (pinch?.lanes) { pinch.lanes.style.transform = ""; pinch.lanes.style.willChange = ""; }
         if (pinch?.ruler) pinch.ruler.style.transform = "";
-        if (pinch?.scroller) {
-          pinch.scroller.style.overflow = pinch.scrollerOverflow;
-          pinch.scroller.scrollLeft = pinch.scrollerScrollLeft;
-          pinch.scroller.scrollTop = pinch.scrollerScrollTop;
-        }
+        pinch?.locked.forEach(({ el, overflow, left, top }) => {
+          el.style.overflow = overflow;
+          el.scrollLeft = left;
+          el.scrollTop = top;
+        });
       };
       if (pending === null || !pinch || pending === pinch.pixelsPerSecond) {
         clearPreview();
