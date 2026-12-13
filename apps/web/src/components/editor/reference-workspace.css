@@ -1429,10 +1429,16 @@
   background: var(--tl-bg);
   z-index: 60;
 }
-.workspace-output-meters > div { display: flex; flex-direction: column; flex: 1; min-width: 0; align-items: center; gap: 6px; }
-.workspace-output-meters > div > span { color: var(--fg-muted); font: 9px/12px ui-monospace, monospace; }
+.workspace-output-meters > div { display: flex; flex-direction: column; flex: 1; min-width: 0; align-items: center; gap: 6px; }.workspace-output-meters > div > span { color: var(--fg-muted); font: 9px/12px ui-monospace, monospace; }
 .workspace-output-meter { flex: 1; height: auto; min-height: 0; width: 8px; border-radius: 2px; background: var(--bg-3); }
 .workspace-output-meter > div { transform: none !important; transition: none; clip-path: inset(calc(100% - var(--output-level)) 0 0 0); background: linear-gradient(to top, #2bd49a 0%, #2bd49a 76%, #e7be57 76%, #e7be57 94%, #ef6a67 94%, #ef6a67 100%); }
+/* In RTL the header column sits on the right, under this overlay's physical
+   right edge, so it hid the track badge and the end of every track name.
+   Keep the meters at the axis end, clear of the header column. */
+[dir="rtl"] .workspace-output-meters {
+  right: var(--track-header-width, 0px);
+}
+
 .workspace-timeline-zoom {
   width: 120px;
   margin: 0 10px 0 18px;

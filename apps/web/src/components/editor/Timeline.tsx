@@ -1507,6 +1507,7 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
       <div
         ref={containerRef}
         className="workspace-timeline-content flex-1 flex flex-col overflow-hidden relative"
+        style={{ "--track-header-width": `${headerWidth}px` } as React.CSSProperties}
         onClick={handleBackgroundClick}
       >
         <div className="workspace-timeline-ruler-row flex shrink-0">
