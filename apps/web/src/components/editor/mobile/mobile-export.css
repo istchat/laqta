@@ -27,7 +27,7 @@
 .mobile-export-sheet[data-platform="android"] .mobile-sheet-heading > .mobile-export-options { position: absolute; left: auto; right: 64px; top: 12px; }
 .mobile-export-sheet[data-platform="android"] .mobile-export-segmented { height: 42px; padding: 0; gap: 0; border: 1px solid #4a4d55; border-radius: 20px; overflow: hidden; background: transparent; }
 .mobile-export-sheet[data-platform="android"] .mobile-export-segmented > button { height: 40px; min-height: 40px; border-radius: 0; }
-.mobile-export-sheet[data-platform="android"] .mobile-export-segmented > button + button { border-left: 1px solid #4a4d55; }
+.mobile-export-sheet[data-platform="android"] .mobile-export-segmented > button + button { border-inline-start: 1px solid #4a4d55; }
 .mobile-export-sheet[data-platform="android"] .mobile-export-segmented > button[data-state="on"] { background: #1e3a30; color: #c4f5e2; }
 .mobile-export-sheet[data-platform="android"] .mobile-export-segmented > button[data-state="on"]::before { content: '✓ '; white-space: pre; }
 .mobile-export-sheet .mobile-export-queue { height: 44px; min-height: 44px; min-width: 0; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; }
@@ -38,7 +38,7 @@
   .mobile-export-advanced .export-dialog-content { overflow: auto; display: block; }
   .mobile-export-advanced [data-testid="quick-export-card"] { flex-wrap: wrap; }
   .mobile-export-advanced .export-preset-browser { display: block; overflow: visible; }
-  .mobile-export-advanced .export-platforms { width: 100%; max-height: 150px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .mobile-export-advanced .export-platforms { width: 100%; max-height: 150px; border-inline-end: 0; border-bottom: 1px solid var(--border); }
   .mobile-export-advanced .export-preset-list { overflow: visible; padding: 16px; }
   .mobile-export-advanced .grid-cols-2, .mobile-export-advanced .grid-cols-3 { grid-template-columns: minmax(0,1fr); }
   .mobile-export-advanced .export-dialog-footer { flex-shrink: 0; max-height: 45dvh; overflow: auto; }

@@ -55,7 +55,7 @@ export function WorkspaceSaveStatus() {
       ) : (
         <EditorHeaderIcon kind="saved" />
       )}
-      {label}
+      {t(label)}
     </span>
   );
 }

@@ -46,7 +46,7 @@
 .mobile-caption-options [role="combobox"] { min-height: 40px; }
 .mobile-caption-sheet[data-platform="android"] .mobile-caption-modes { height: 42px; padding: 0; gap: 0; border: 1px solid #4a4d55; border-radius: 20px; overflow: hidden; background: transparent; }
 .mobile-caption-sheet[data-platform="android"] .mobile-caption-modes > button { height: 40px; min-height: 40px; border-radius: 0; }
-.mobile-caption-sheet[data-platform="android"] .mobile-caption-modes > button + [role="tab"] { border-left: 1px solid #4a4d55; }
+.mobile-caption-sheet[data-platform="android"] .mobile-caption-modes > button + [role="tab"] { border-inline-start: 1px solid #4a4d55; }
 .mobile-caption-sheet[data-platform="android"] .mobile-caption-modes [data-state="on"] { background: #1e3a30; color: #c4f5e2; }
 .mobile-caption-sheet[data-platform="android"] .mobile-caption-modes [data-state="on"]::before { content: '✓ '; white-space: pre; }
 .mobile-caption-sheet[data-platform="android"] .mobile-caption-language { border-radius: 12px; padding: 0 16px; }

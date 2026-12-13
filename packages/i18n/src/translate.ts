@@ -35,6 +35,8 @@ export function followLanguageDictionary(): () => void {
     if (locale === previous) return;
     previous = locale;
     document.documentElement.lang = locale;
+    // Arabic reads right to left; the shell follows the language, not a separate switch.
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
     void loadDictionary(locale).catch(() => {
       previous = undefined;
     });
