@@ -8,8 +8,11 @@ import { useEngineStore } from "../../stores/engine-store";
 import { useEditorWorkspaceStore } from "../../stores/editor-workspace-store";
 import { useTimelineStore } from "../../stores/timeline-store";
 import { useUIStore } from "../../stores/ui-store";
+import { languageStore } from "@openreel/i18n";
 
 beforeEach(() => {
+  // The gallery previews translated sample text; these assertions are written against English.
+  languageStore.setPreference("en");
   useEngineStore.setState({ titleEngine: new TitleEngine() });
   useProjectStore.getState().createNewProject("Authored title presets");
   useProjectStore.getState().actionHistory.clear();
