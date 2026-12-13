@@ -1,5 +1,16 @@
 {
   "AI provider": "مزوّد الذكاء الاصطناعي",
+  "API key": "مفتاح API",
+  "Back": "رجوع",
+  "Cancel": "إلغاء",
+  "Close": "إغلاق",
+  "Esc": "Esc",
+  "Height": "الارتفاع",
   "Model ID": "معرّف النموذج",
-  "Test connection": "اختبار الاتصال"
+  "Open project…": "فتح مشروع…",
+  "See all": "عرض الكل",
+  "Test connection": "اختبار الاتصال",
+  "Try again": "حاول مرة أخرى",
+  "Width": "العرض",
+  "of": "من"
 }

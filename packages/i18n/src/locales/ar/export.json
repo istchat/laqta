@@ -1,6 +1,12 @@
 {
   " · {frameRate} fps": " · {frameRate} إطار/ث",
+  "Audio": "صوت",
+  "Cancel": "إلغاء",
   "Entire timeline": "الشريط الزمني كله",
+  "Export preset": "إعداد تصدير مسبق",
   "Max": "الأقصى",
-  "Testing...": "جارٍ الاختبار..."
+  "None": "بلا",
+  "Sequence": "تسلسل",
+  "Testing...": "جارٍ الاختبار...",
+  "Video": "فيديو"
 }

@@ -2,5 +2,12 @@
   "AI base URL": "عنوان URL الأساسي",
   "AI model ID": "معرّف النموذج",
   "API key": "مفتاح API",
-  "Relink": "إعادة ربط"
+  "Base URL": "عنوان URL الأساسي",
+  "Cancel": "إلغاء",
+  "Clip": "مقطع",
+  "Done": "تم",
+  "Export preset": "إعداد تصدير مسبق",
+  "Model ID": "معرّف النموذج",
+  "Relink": "إعادة ربط",
+  "Session API key": "مفتاح API للجلسة"
 }

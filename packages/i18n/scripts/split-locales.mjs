@@ -54,10 +54,12 @@ for (const f of files) {
   }
 }
 
-function bucketOf(key) {
+// A key belongs to every screen that renders it, not just the one that uses it
+// most: a screen's file has to cover that screen completely.
+function bucketsOf(key) {
   const m = usedBy.get(key);
-  if (!m) return "unused";
-  return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+  if (!m) return ["unused"];
+  return [...m.keys()].sort();
 }
 
 const groups = new Map();
@@ -65,9 +67,10 @@ const groups = new Map();
 // kept rather than dropped, so no translation is lost in the split.
 for (const key of Object.keys(ar)) if (!(key in en)) { if (!groups.has("app")) groups.set("app", []); groups.get("app").push(key); }
 for (const key of Object.keys(en)) {
-  const b = bucketOf(key);
-  if (!groups.has(b)) groups.set(b, []);
-  groups.get(b).push(key);
+  for (const b of bucketsOf(key)) {
+    if (!groups.has(b)) groups.set(b, []);
+    groups.get(b).push(key);
+  }
 }
 
 for (const locale of ["en", "ar"]) {
