@@ -8,6 +8,11 @@ export const LANGUAGE_NAMES: Record<Locale, string> = {
 
 export const LANGUAGE_STORAGE_KEY = "openreel.language";
 
+/** Laqta is an Arabic-first product: a first visit opens in Arabic whatever the
+ *  browser language is. English stays available in settings, and a saved choice
+ *  always wins over this default. */
+export const DEFAULT_LANGUAGE_PREFERENCE: LanguagePreference = "ar";
+
 export interface LanguageSnapshot {
   readonly preference: LanguagePreference;
   readonly locale: Locale;
@@ -114,7 +119,7 @@ export function initLanguage(options: InitLanguageOptions = {}): void {
     // Ignore unreadable storage.
   }
 
-  const preference: LanguagePreference = saved ?? "system";
+  const preference: LanguagePreference = saved ?? DEFAULT_LANGUAGE_PREFERENCE;
   const locale: Locale = saved !== null
     ? resolveLocale(saved, systemLanguages)
     : options.forcedLocale ?? resolveLocale(preference, systemLanguages);

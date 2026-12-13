@@ -1491,6 +1491,7 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
     <div
       data-tour="timeline"
       data-phone-timeline={phone || undefined}
+      style={{ "--track-header-width": `${headerWidth}px` } as React.CSSProperties}
       className="h-full bg-tl-bg flex flex-col min-h-0 relative overflow-hidden"
     >
       {!phone && <SequenceTabs />}
@@ -1507,7 +1508,6 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
       <div
         ref={containerRef}
         className="workspace-timeline-content flex-1 flex flex-col overflow-hidden relative"
-        style={{ "--track-header-width": `${headerWidth}px` } as React.CSSProperties}
         onClick={handleBackgroundClick}
       >
         <div className="workspace-timeline-ruler-row flex shrink-0">
