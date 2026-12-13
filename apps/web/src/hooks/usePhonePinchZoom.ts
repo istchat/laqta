@@ -9,6 +9,21 @@ import { useTimelineStore, ZOOM_PRESETS } from "../stores/timeline-store";
  * turn it into timeline zoom around the pinch midpoint, and stop the page from
  * zooming while two fingers are down. One finger keeps scrolling and dragging.
  */
+/** The element that holds every track lane, so a scale preview moves the whole lane stack. */
+function lanesInside(root: HTMLElement | null): HTMLElement | null {
+  if (!root) return null;
+  const tracks = root.querySelectorAll<HTMLElement>("[data-phone-track]");
+  if (!tracks.length) return null;
+  const first = tracks[0];
+  const last = tracks[tracks.length - 1];
+  let node: HTMLElement | null = first.parentElement;
+  while (node && node !== root) {
+    if (node.contains(last)) return node;
+    node = node.parentElement;
+  }
+  return first.parentElement;
+}
+
 function scrollableInside(root: HTMLElement | null): HTMLElement | null {
   if (!root) return null;
   let best: HTMLElement | null = null;
@@ -90,13 +105,25 @@ export function usePhonePinchZoom(
         ZOOM_PRESETS.MAX,
         Math.max(ZOOM_PRESETS.MIN, pinch.pixelsPerSecond * ratio),
       );
-      // Every zoom commit re-renders the whole timeline, so during the gesture
-      // we commit at most every 100ms and always land the final value on release.
       pendingZoomRef.current = next;
-      const now = performance.now();
-      if (now - lastZoomCommitRef.current >= 100) {
-        lastZoomCommitRef.current = now;
-        useTimelineStore.getState().setZoom(next);
+      // Preview only: scale the lane stack and the ruler with CSS. Committing the
+      // zoom per frame re-rendered the whole timeline (20 long tasks per gesture
+      // at 6x throttle); the store gets the final value once, on release.
+      const applied = next / pinch.pixelsPerSecond;
+      const lanes = lanesInside(target.current);
+      if (lanes) {
+        lanes.style.transformOrigin = "left top";
+        lanes.style.transform = `scaleX(${applied})`;
+      }
+      const ruler = target.current?.querySelector<HTMLElement>(".workspace-time-ruler");
+      if (ruler) {
+        ruler.style.transformOrigin = "left top";
+        ruler.style.transform = `scaleX(${applied})`;
+      }
+      const scroller = scrollableInside(target.current);
+      if (scroller) {
+        const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
+        scroller.scrollLeft = timeAtMid * pinch.pixelsPerSecond * applied - pinch.midX;
       }
       // Keep the moment under the fingers in place: the time at the midpoint
       // before the zoom stays at the midpoint after it.
@@ -107,12 +134,29 @@ export function usePhonePinchZoom(
 
     const onTouchEnd = (event: TouchEvent) => {
       if (event.touches.length >= 2) return;
+      const pinch = pinchRef.current;
       pinchRef.current = null;
       const pending = pendingZoomRef.current;
-      if (pending !== null) {
-        pendingZoomRef.current = null;
-        useTimelineStore.getState().setZoom(pending);
+      pendingZoomRef.current = null;
+      const clearPreview = () => {
+        const lanes = lanesInside(target.current);
+        if (lanes) lanes.style.transform = "";
+        const ruler = target.current?.querySelector<HTMLElement>(".workspace-time-ruler");
+        if (ruler) ruler.style.transform = "";
+      };
+      if (pending === null || !pinch || pending === pinch.pixelsPerSecond) {
+        clearPreview();
+        return;
       }
+      const scroller = scrollableInside(target.current);
+      const anchor = scroller ? (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond : null;
+      useTimelineStore.getState().setZoom(pending);
+      // The committed layout lands next frame; drop the preview then so the lane
+      // stack does not jump twice.
+      requestAnimationFrame(() => {
+        clearPreview();
+        if (scroller && anchor !== null) scroller.scrollLeft = anchor * pending - pinch.midX;
+      });
     };
 
     attach();
