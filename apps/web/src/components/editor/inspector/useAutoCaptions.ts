@@ -511,7 +511,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
         addedCount += 1;
       }
       setSegments([]); ownerRef.current = null;
-      setProgressMessage(`${addedCount} single-line caption clips added`);
+      setProgressMessage(translateNow("{count} single-line caption clips added", { count: addedCount }));
     } catch (reason) {
       // Retry only the uncommitted cues; do not duplicate already added text.
       setSegments(cues.slice(addedCount).map(cue => ({ ...cue, confidence: 1 })));
@@ -526,10 +526,12 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     const model = WHISPER_MODELS[selectedModel];
     if (workerState === "ready") {
       const backend = modelBackends[selectedModel];
-      return `Downloaded and cached${backend ? ` · ${backend === "webgpu" ? "GPU" : "CPU"}` : ""}`;
+      return backend
+        ? translateNow("Downloaded and cached · {backend}", { backend: backend === "webgpu" ? "GPU" : "CPU" })
+        : translateNow("Downloaded and cached");
     }
     if (workerState === "loading")
-      return progressMessage || "Downloading model…";
+      return progressMessage || translateNow("Downloading model…");
     return `${model.downloadSize} · ${model.description}`;
   }, [modelBackends, progressMessage, selectedModel, workerState]);
 

@@ -242,5 +242,10 @@
   "Transcribing selected clip locally…": "جارٍ تفريغ المقطع المحدد محليًا…",
   "Transcribing clip {index} of {total} locally…": "جارٍ تفريغ المقطع {index} من {total} محليًا…",
   "Transcribe Selected Clip": "أنشئ ترجمات المقطع المحدد",
-  "Transcribe {count} Clips": "أنشئ ترجمات {count} مقاطع"
+  "Transcribe {count} Clips": "أنشئ ترجمات {count} مقاطع",
+  "Downloaded and cached": "منزَّل ومحفوظ",
+  "Downloaded and cached · {backend}": "منزَّل ومحفوظ · {backend}",
+  "Downloading model…": "جارٍ تنزيل النموذج…",
+  "{count} single-line caption clips added": "أُضيف {count} مقطع ترجمة بسطر واحد",
+  "Could not add captions.": "تعذّرت إضافة الترجمات."
 }
