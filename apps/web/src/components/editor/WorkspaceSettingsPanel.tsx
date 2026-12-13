@@ -104,7 +104,7 @@ export function WorkspaceSettingsPanel() {
         <div className="workspace-settings-content">
           {tab === "project" ? (
             <>
-              <h3>PROJECT</h3>
+              <h3>{t("PROJECT")}</h3>
               <SettingSelect
                 label={t("Resolution")}
                 value={`${projectSettings.width}x${projectSettings.height}`}
