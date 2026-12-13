@@ -37,6 +37,9 @@
   width: 100%;
   max-width: none;
   transform: none;
+  /* The primitive shifts itself with the `translate` property, which `transform`
+     does not reset; that is what moved the sheet to x=-195 on a 390 viewport. */
+  translate: none;
 }
 .mobile-editor-sheet .mobile-sheet-grabber { flex-shrink: 0; display: flex; justify-content: center; padding-top: 8px; }
 .mobile-sheet-grabber > span { width: 36px; height: 5px; border-radius: 3px; background: #4a4d55; }
