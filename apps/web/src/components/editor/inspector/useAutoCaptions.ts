@@ -7,6 +7,7 @@ import { useTimelineStore } from "../../../stores/timeline-store";
 import { useUIStore } from "../../../stores/ui-store";
 import { loadAudioBuffer } from "../../../utils/load-audio-buffer";
 import { audioBufferToWhisperSamples } from "../../../utils/whisper-audio";
+import { usePhoneEditor } from "../../../hooks/usePhoneEditor";
 import { DEFAULT_WHISPER_MODEL, WHISPER_MODELS, isWhisperModelKey, type WhisperModelKey } from "../../../workers/whisper-models";
 import { isDesktopRenderer } from "../../../workers/whisper-threads";
 import { translateNow } from "@openreel/i18n/translate";
@@ -92,8 +93,11 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   const [selectedStyle, setSelectedStyle] = useState(initialStyle);
   const referenceTextStyle = referenceStyles ? getReferenceCaptionStyle(selectedStyle, project.settings.height) : undefined;
   const highlightWords = highlightOverride ?? selectedStyle === "pop-words";
-  const [selectedModel, setSelectedModel] = useState<WhisperModelKey>(
-    DEFAULT_WHISPER_MODEL,
+  // On a phone the default 760MB model is a long first-run download before the
+  // first caption appears, so the phone starts on the fast model and the large
+  // one stays an explicit choice.
+  const [selectedModel, setSelectedModel] = useState<WhisperModelKey>(() =>
+    usePhoneEditor() ? "fast" : DEFAULT_WHISPER_MODEL,
   );
   const [modelBackends, setModelBackends] = useState<
     Partial<Record<WhisperModelKey, "webgpu" | "wasm">>

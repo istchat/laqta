@@ -43,7 +43,7 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
           </span>
           <Select value={selectedModel} onValueChange={value => { if (isWhisperModelKey(value)) handleModelChange(value); }} disabled={workerState === "loading" || isTranscribing || isAdding}>
             <SelectTrigger aria-label={t("Local caption model")} className="h-7 w-44 min-w-0 rounded-[7px] border-border bg-bg-1 px-2.5 text-[12px] font-medium text-fg-2"><SelectValue/></SelectTrigger>
-            <SelectContent>{Object.entries(WHISPER_MODELS).map(([value, model]) => <SelectItem key={value} value={value}>{t(model.label)}</SelectItem>)}</SelectContent>
+            <SelectContent>{Object.entries(WHISPER_MODELS).map(([value, model]) => <SelectItem key={value} value={value}>{t(model.label)} · {t(model.downloadSize)}</SelectItem>)}</SelectContent>
           </Select>
         </div>
         <div className="flex items-start gap-2">
