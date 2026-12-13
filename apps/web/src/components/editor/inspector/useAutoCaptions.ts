@@ -21,6 +21,7 @@ export const CAPTION_STYLE_PRESETS = [
   "minimal",
 ] as const;
 export const WHISPER_LANGUAGES = [
+  { code: "ar", name: "Arabic" },
   { code: "en", name: "English" },
   { code: "fr", name: "French" },
   { code: "de", name: "German" },
