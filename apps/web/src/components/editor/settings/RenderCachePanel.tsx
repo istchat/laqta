@@ -87,7 +87,7 @@ export default function RenderCachePanel() {
       {bridge ? (
         <section className="space-y-2" aria-labelledby="scratch-heading">
           <h4 id="scratch-heading" className="text-xs font-medium">{t("Scratch disk")}</h4>
-          <p className="leading-5 text-fg-2">{t("Render files go to a folder named &ldquo;OpenReel Render Cache&rdquo; inside this location. Choose a fast drive with room to spare.")}</p>
+          <p className="leading-5 text-fg-2">{t("Render files go to a folder named &ldquo;لقطة Render Cache&rdquo; inside this location. Choose a fast drive with room to spare.")}</p>
           <div className="flex flex-wrap items-center gap-2">
             <code data-testid="scratch-dir" className="min-w-0 max-w-full flex-1 truncate rounded-md border border-border bg-bg-2 px-2 py-1.5 text-[11px]" title={settings?.scratchDir}>
               {settings?.scratchDir ?? "…"}

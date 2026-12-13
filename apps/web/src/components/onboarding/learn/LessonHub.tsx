@@ -29,7 +29,7 @@ export function LessonHub({ onLaunch, onStartOver }: LessonHubProps): JSX.Elemen
     <div>
       <div className="mb-5">
         <h1 id="learn-sheet-title" className="text-xl font-semibold tracking-tight text-fg">
-          {t("Learn OpenReel")}
+          {t("Learn لقطة")}
         </h1>
         <p className="mt-1 text-sm text-fg-2">
           <span className="tabular-nums">

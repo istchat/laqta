@@ -42,7 +42,7 @@ export function AboutDialog({ open, onOpenChange }: AboutDialogProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm" data-testid="about-dialog">
         <DialogHeader>
-          <DialogTitle>{t("About OpenReel")}</DialogTitle>
+          <DialogTitle>{t("About لقطة")}</DialogTitle>
           <DialogDescription>{t("An open source video editor for the browser and desktop.")}</DialogDescription>
         </DialogHeader>
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-[12px]">

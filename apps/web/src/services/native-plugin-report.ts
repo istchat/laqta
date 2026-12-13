@@ -34,12 +34,12 @@ export function findProjectMissingPlugins(usable: ReadonlySet<string> | null, re
         effectId: effect.id,
         pluginId: params.pluginId,
         name: params.name,
-        reason: usable === null ? "plugin hosting needs the OpenReel desktop app" : (reasons.get(params.pluginId) ?? "it is not installed on this computer"),
+        reason: usable === null ? "plugin hosting needs the لقطة desktop app" : (reasons.get(params.pluginId) ?? "it is not installed on this computer"),
       });
     }
   }
   const unavailable = (reasons: ReadonlyMap<string, string>, pluginId: string): string =>
-    usable === null ? "plugin hosting needs the OpenReel desktop app" : (reasons.get(pluginId) ?? "it is not installed on this computer");
+    usable === null ? "plugin hosting needs the لقطة desktop app" : (reasons.get(pluginId) ?? "it is not installed on this computer");
   for (const rackPlugin of findMissingRackPlugins(useProjectStore.getState().project.timeline, usable)) {
     missing.push({ rackTarget: rackPlugin.target, rackTargetName: rackPlugin.targetName, effectId: rackPlugin.effectId, pluginId: rackPlugin.pluginId, name: rackPlugin.name, reason: unavailable(reasons, rackPlugin.pluginId) });
   }

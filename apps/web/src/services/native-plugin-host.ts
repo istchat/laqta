@@ -95,7 +95,7 @@ export function describeNativePlugin(pluginId: string, state?: string): Promise<
   if (!pending) {
     pending = (async () => {
       const result = await bridge()?.describe(pluginId, state);
-      if (!result) throw new Error("Plugin hosting needs the OpenReel desktop app.");
+      if (!result) throw new Error("Plugin hosting needs the لقطة desktop app.");
       if (!result.ok) throw new Error(result.message);
       return { latencySamples: result.latencySamples, parameters: result.parameters, state: result.state };
     })();

@@ -55,7 +55,7 @@ export const ConnectSnippets: React.FC<ConnectSnippetsProps> = ({ status, onRetr
       shown: claudeCodeCommand(shimPath),
       copy: claudeCodeCommand(shimPath),
       label: "Command",
-      help: "Run this once in a terminal. Claude Code then lists OpenReel as an MCP server.",
+      help: "Run this once in a terminal. Claude Code then lists لقطة as an MCP server.",
     },
     desktop: {
       shown: clientConfigJson(shimPath),
@@ -136,7 +136,7 @@ export const ConnectSnippets: React.FC<ConnectSnippetsProps> = ({ status, onRetr
         <p className="text-xs text-fg-2">{active.help}</p>
         {!shimPath && tab !== "http" ? (
           <div role="alert" className="flex items-center justify-between gap-3 rounded-md border border-border bg-bg px-3 py-2.5 text-xs text-fg-2">
-            <span>{t("The connection helper is not available yet, so there is no command to copy. Make sure OpenReel finished starting, then try again.")}</span>
+            <span>{t("The connection helper is not available yet, so there is no command to copy. Make sure لقطة finished starting, then try again.")}</span>
             {onRetry && (
               <button
                 type="button"

@@ -399,12 +399,12 @@ export function EditorMenuBar({
       { label: t("Animation & effects tour"), action: launchMoGraphTour },
       // The lessons sheet is hosted by the desktop shell only; the web build has no host for it.
       ...(window.openreel?.platform === "desktop"
-        ? [{ label: t("Learn OpenReel…"), action: () => useOnboardingStore.getState().showSheet("lessons") }]
+        ? [{ label: t("Learn لقطة…"), action: () => useOnboardingStore.getState().showSheet("lessons") }]
         : []),
       { label: t("Documentation"), action: () => { window.open(DOCS_URL, "_blank", "noopener,noreferrer"); } },
       { label: t("Report an issue"), action: () => { window.open(ISSUES_URL, "_blank", "noopener,noreferrer"); } },
       null,
-      { label: t("About OpenReel"), action: () => setAboutOpen(true) },
+      { label: t("About لقطة"), action: () => setAboutOpen(true) },
       ...(window.openreel?.platform === "desktop"
         ? [
             null,

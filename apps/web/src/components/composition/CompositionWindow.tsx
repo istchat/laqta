@@ -135,7 +135,7 @@ export const CompositionWindow: React.FC<{ compositionId: string; transport?: Li
         <p className="max-w-sm text-xs text-fg-muted">
           {status === "gone"
             ? t("It was removed or the project was closed. Close this window.")
-            : t("Keep the OpenReel editor open with the same project, then open the composition again from its Clip menu.")}
+            : t("Keep the لقطة editor open with the same project, then open the composition again from its Clip menu.")}
         </p>
       </div>
     );

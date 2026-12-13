@@ -43,5 +43,5 @@ it("renders the welcome screen in Simplified Chinese and keeps brand names", () 
   expect(screen.getByText("横向")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "创建横向项目" })).toBeInTheDocument();
   expect(screen.getByText("浏览模板")).toBeInTheDocument();
-  expect(screen.getAllByText(/Open Reel Video/).length).toBeGreaterThan(0);
+  expect(screen.getAllByText(/لقطة/).length).toBeGreaterThan(0);
 });

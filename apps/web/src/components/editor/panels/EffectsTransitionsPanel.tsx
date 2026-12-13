@@ -1311,7 +1311,7 @@ export const EffectsPanel: React.FC = () => {
               <strong>{t("Effect plugins")}</strong>
               <p>
                 {installedPlugins.length === 0
-                  ? t("No plugins installed. Install a .orplugin file to add effects built with the OpenReel plugin SDK.")
+                  ? t("No plugins installed. Install a .orplugin file to add effects built with the لقطة plugin SDK.")
                   : t("Plugins you installed. Drag one onto a clip or double-click it to apply.")}
               </p>
               <Button

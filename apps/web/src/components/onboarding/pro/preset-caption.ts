@@ -2,7 +2,7 @@ import type { PresetDiff } from "../../../services/keyboard-shortcuts";
 
 /** The keymap chips of the Pro row, in display order. `id` is a keyboard-shortcuts preset id. */
 export const KEYMAP_CHOICES = [
-  { id: "openreel", label: "OpenReel", short: "OpenReel" },
+  { id: "openreel", label: "لقطة", short: "لقطة" },
   { id: "premiere", label: "Premiere", short: "Premiere" },
   { id: "davinci", label: "Resolve", short: "Resolve" },
   { id: "finalcut", label: "Final Cut", short: "Final Cut" },
@@ -23,7 +23,7 @@ export function describePresetDiff(diff: PresetDiff): string {
   const name = keymapShortName(diff.presetId);
   if (diff.count === 0) {
     return diff.presetId === "openreel"
-      ? "OpenReel defaults. No keys are remapped."
+      ? "لقطة defaults. No keys are remapped."
       : `${name}-style: 0 keys changed. OpenReel's own keys already match.`;
   }
   const noun = diff.count === 1 ? "key" : "keys";

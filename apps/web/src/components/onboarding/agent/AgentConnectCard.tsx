@@ -40,7 +40,7 @@ export const AgentConnectCard: React.FC<AgentConnectCardProps> = ({ className, h
           <Plug size={18} aria-hidden />
         </div>
         <h2 id={headingId} className="text-xl font-semibold tracking-tight text-fg">
-          {t("Let your agent drive OpenReel.")}
+          {t("Let your agent drive لقطة.")}
         </h2>
         <p className="text-sm text-fg-2">
           {t("Claude Code, Claude Desktop, Cursor and Cline can create projects, import media, edit and export through the same tools as the built-in chat.")}

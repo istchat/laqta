@@ -401,7 +401,7 @@ export async function planProjectFonts(
       continue;
     }
     const url = googleFontStylesheetUrl(family);
-    if (isBundledFontFamily(family)) entries.push({ family, usages, status: "bundled", note: "Ships with OpenReel." });
+    if (isBundledFontFamily(family)) entries.push({ family, usages, status: "bundled", note: "Ships with لقطة." });
     else if (url) entries.push({ family, usages, status: "web", url, note: "Web font recorded by family and URL; loaded on demand." });
     else entries.push({ family, usages, status: "system", note: "System font; not embedded. Install it on the other machine." });
   }

@@ -46,11 +46,11 @@ function loadStylesheet(family: string): Promise<void> {
   return promise;
 }
 
-export async function ensureFontFamily(family: string, weight: string | number = 400, sample = "OpenReel"): Promise<void> {
+export async function ensureFontFamily(family: string, weight: string | number = 400, sample = "لقطة"): Promise<void> {
   if (typeof document === "undefined" || !document.fonts || !family) return;
   await loadStylesheet(family);
   const fontWeight = typeof weight === "number" || /^\d+$/.test(weight) ? String(weight) : weight === "bold" ? "700" : "400";
-  await document.fonts.load(`${fontWeight} 48px ${JSON.stringify(family)}`, sample || "OpenReel");
+  await document.fonts.load(`${fontWeight} 48px ${JSON.stringify(family)}`, sample || "لقطة");
 }
 
 export function collectProjectFonts(project: Pick<Project, "textClips" | "timeline" | "motionCompositions">): ProjectFont[] {
@@ -191,7 +191,7 @@ export function createBrowserFontAvailability(env: BrowserFontEnvironment = {}):
     if (measure === undefined) measure = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
     if (!measure) return Number.NaN;
     measure.font = font;
-    return measure.measureText("mmmmmmmmmmlliWWW0123 OpenReel").width;
+    return measure.measureText("mmmmmmmmmmlliWWW0123 لقطة").width;
   };
   const faces = (): Array<{ family: string }> => {
     if (env.fontFaces) return env.fontFaces();

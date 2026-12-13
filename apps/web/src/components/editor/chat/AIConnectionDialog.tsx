@@ -199,13 +199,13 @@ function ConnectionForm({ onClose }: { onClose: () => void }) {
       <ScrollArea className="workspace-ai-connect-scroll">
       <div className="workspace-ai-connect-content">
       <ToggleGroup type="single" value="provider" role="radiogroup" aria-label={t("How to power AI assist")} className="workspace-ai-plans">
-        <ToggleGroupItem value="hosted" disabled title={t("OpenReel-hosted AI is not available in this installation")}>
-          <strong>{t("OpenReel AI")}</strong>
+        <ToggleGroupItem value="hosted" disabled title={t("لقطة-hosted AI is not available in this installation")}>
+          <strong>{t("لقطة AI")}</strong>
           <span>{t("Hosted service not configured")}</span>
         </ToggleGroupItem>
         <ToggleGroupItem value="provider">
           <strong>{t("Your own provider")}</strong>
-          <span>{t("Pay them directly · no OpenReel limits")}</span>
+          <span>{t("Pay them directly · no لقطة limits")}</span>
         </ToggleGroupItem>
       </ToggleGroup>
       <div className="workspace-ai-providers">

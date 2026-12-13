@@ -187,10 +187,10 @@ export async function readProjectPackageContents(
 ): Promise<ProjectPackageContents> {
   checkCancelled(options.signal);
   if (file.size < HEADER_BYTES)
-    throw new Error("This is not an OpenReel project backup.");
+    throw new Error("This is not an لقطة project backup.");
   const header = await file.slice(0, HEADER_BYTES).arrayBuffer();
   if (new TextDecoder().decode(header.slice(0, 12)) !== MAGIC)
-    throw new Error("This is not an OpenReel project backup.");
+    throw new Error("This is not an لقطة project backup.");
   const length = new DataView(header).getUint32(12, true);
   if (
     !length ||

@@ -13,7 +13,7 @@ describe("InterchangeExportDialog", () => {
     useInterchangeExportPickerStore.getState().setOpen(true);
     render(<InterchangeExportDialog />);
     expect(screen.getByTestId("interchange-verification-note").textContent).toBe(
-      "Tested against OpenReel's own importer and spec validators; round-trip in other NLEs not yet verified.",
+      "Tested against لقطة's own importer and spec validators; round-trip in other NLEs not yet verified.",
     );
   });
 });

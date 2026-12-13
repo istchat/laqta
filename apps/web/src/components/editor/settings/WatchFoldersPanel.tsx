@@ -175,14 +175,14 @@ export const WatchFoldersPanel: React.FC = () => {
     [bridge],
   );
 
-  if (!bridge) return <p className="text-xs text-fg-2">{t("Watch folders are available in the OpenReel desktop app.")}</p>;
+  if (!bridge) return <p className="text-xs text-fg-2">{t("Watch folders are available in the لقطة desktop app.")}</p>;
   const folders = snapshot?.folders ?? [];
   return (
     <div className="space-y-4" data-testid="watch-folders-panel">
       <div>
         <span className="block text-sm font-medium text-fg">{t("Watch folders")}</span>
         <span className="mt-0.5 block text-xs text-fg-2">
-          {t("An ingest folder imports media dropped into it into the open project. An export folder renders media dropped into it with a preset. Files are picked up once they stop growing, duplicates are skipped, and watching resumes when OpenReel starts. Progress shows in the background tasks panel.")}
+          {t("An ingest folder imports media dropped into it into the open project. An export folder renders media dropped into it with a preset. Files are picked up once they stop growing, duplicates are skipped, and watching resumes when لقطة starts. Progress shows in the background tasks panel.")}
         </span>
       </div>
       <ul className="space-y-2" aria-label={t("Watch folders")}>

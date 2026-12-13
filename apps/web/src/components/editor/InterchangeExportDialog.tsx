@@ -127,7 +127,7 @@ export function InterchangeExportDialog() {
             </span>
           </label>
           <p className="text-[12px] text-fg-muted" data-testid="interchange-verification-note">
-            {t("Tested against OpenReel's own importer and spec validators; round-trip in other NLEs not yet verified.")}
+            {t("Tested against لقطة's own importer and spec validators; round-trip in other NLEs not yet verified.")}
           </p>
           <p className="rounded-md border border-border bg-bg-2 p-3 text-[12px] text-fg-muted" data-testid="interchange-aaf-note">
             <span className="font-medium text-fg">AAF: </span>

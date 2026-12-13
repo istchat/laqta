@@ -1107,8 +1107,8 @@ const DEFAULT_SHORTCUTS: ShortcutDefinition[] = [
 const PRESETS: ShortcutPreset[] = [
   {
     id: "openreel",
-    name: "OpenReel Default",
-    description: "Default OpenReel shortcuts",
+    name: "لقطة Default",
+    description: "Default لقطة shortcuts",
     shortcuts: {},
   },
   {

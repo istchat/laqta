@@ -348,7 +348,7 @@ class ProjectManager {
     if (isDesktopFs()) {
       const filePath = await window.openreel!.fs.showSaveDialog({
         defaultPath: `${project.name}.oreel`,
-        filters: [{ name: "OpenReel Project", extensions: ["oreel", "json"] }],
+        filters: [{ name: "لقطة Project", extensions: ["oreel", "json"] }],
       });
       if (!filePath) return false;
       await this.saveNativeProjectAs(filePath, project, resolveProject, session);
@@ -366,7 +366,7 @@ class ProjectManager {
         suggestedName: `${project.name}.oreel`,
         types: [
           {
-            description: "OpenReel Project",
+            description: "لقطة Project",
             accept: { "application/json": [".oreel", ".json"] },
           },
         ],
@@ -476,7 +476,7 @@ class ProjectManager {
   async pickProjectFile(): Promise<PickedProjectFile | null> {
     if (isDesktopFs()) {
       const filePath = await window.openreel!.fs.showOpenDialog({
-        filters: [{ name: "OpenReel Project", extensions: ["oreel", "json"] }],
+        filters: [{ name: "لقطة Project", extensions: ["oreel", "json"] }],
       });
       if (!filePath) return null;
       const content = await window.openreel!.fs.readFile(filePath);
@@ -489,7 +489,7 @@ class ProjectManager {
         const [handle] = await win.showOpenFilePicker!({
           types: [
             {
-              description: "OpenReel Project",
+              description: "لقطة Project",
               accept: { "application/json": [".oreel", ".json"] },
             },
           ],

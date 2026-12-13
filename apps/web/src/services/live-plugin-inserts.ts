@@ -106,7 +106,7 @@ export async function openLiveInsertNode(
   handlers: { onStats?: Parameters<typeof createLiveInsertNode>[1]["onStats"]; onHostStatus?: Parameters<typeof createLiveInsertNode>[1]["onHostStatus"] } = {},
 ): Promise<{ node: LiveInsertNode; sessionId: string; open: { pluginLatencyFrames: number; prefillBlocks: number; blockFrames: number; roundTripMs: { p50: number; p95: number; max: number } } }> {
   const bridge = window.openreel?.plughost;
-  if (!bridge?.liveOpen) throw new Error("live plugin inserts need the OpenReel desktop app");
+  if (!bridge?.liveOpen) throw new Error("live plugin inserts need the لقطة desktop app");
   const sessionId = `live-${crypto.randomUUID()}`;
   listenForPorts();
   const result = await bridge.liveOpen({

@@ -138,7 +138,7 @@ const PluginCard = ({ target, rack, effect, index, count, locked, plugins, scann
   }, [usable, params.pluginId, params.state]);
 
   const shown = useMemo(() => (showAll ? parameters : parameters?.slice(0, MAX_SHOWN_PARAMS)) ?? [], [parameters, showAll]);
-  const reason = !hostAvailable ? "Plugin hosting needs the OpenReel desktop app." : (known?.statusReason ?? "This plugin is not installed on this computer.");
+  const reason = !hostAvailable ? "Plugin hosting needs the لقطة desktop app." : (known?.statusReason ?? "This plugin is not installed on this computer.");
 
   return (
     <div className="space-y-2 rounded-[7px] border border-border bg-bg-1 p-2" data-testid={`rack-plugin-card-${effect.id}`}>
@@ -299,7 +299,7 @@ export default function RackPluginsPanel({ target, label }: RackPluginsPanelProp
   }, [choice, target, usable]);
 
   if (!host.available && effects.length === 0) {
-    return <p className="text-[11px] leading-relaxed text-fg-3" data-testid="rack-plugins-panel">{t("Audio plugins (Audio Unit) are available in the OpenReel desktop app.")}</p>;
+    return <p className="text-[11px] leading-relaxed text-fg-3" data-testid="rack-plugins-panel">{t("Audio plugins (Audio Unit) are available in the لقطة desktop app.")}</p>;
   }
   const bypassed = preview.bypassed[target] ?? {};
 

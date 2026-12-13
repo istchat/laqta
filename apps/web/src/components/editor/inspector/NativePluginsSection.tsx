@@ -105,7 +105,7 @@ const PluginCard: React.FC<{ clipId: string; effect: Effect; locked: boolean; pl
   }, [usable, params.pluginId, params.state]);
 
   const shown = useMemo(() => (showAll ? parameters : parameters?.slice(0, MAX_SHOWN_PARAMS)) ?? [], [parameters, showAll]);
-  const reason = !hostAvailable ? "Plugin hosting needs the OpenReel desktop app." : (known?.statusReason ?? "This plugin is not installed on this computer.");
+  const reason = !hostAvailable ? "Plugin hosting needs the لقطة desktop app." : (known?.statusReason ?? "This plugin is not installed on this computer.");
 
   return (
     <div className="space-y-2 rounded-[7px] border border-border bg-bg-1 p-2.5" data-testid={`native-plugin-card-${effect.id}`}>
@@ -210,7 +210,7 @@ export const NativePluginsSection: React.FC<NativePluginsSectionProps> = ({ clip
 
   if (!clip) return null;
   if (!host.available && effects.length === 0) {
-    return <p className="text-[11px] leading-relaxed text-fg-3" data-testid="native-plugin-section">{t("Audio plugins (Audio Unit) are available in the OpenReel desktop app.")}</p>;
+    return <p className="text-[11px] leading-relaxed text-fg-3" data-testid="native-plugin-section">{t("Audio plugins (Audio Unit) are available in the لقطة desktop app.")}</p>;
   }
   const rendering = host.render.state === "running";
 

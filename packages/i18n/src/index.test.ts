@@ -77,7 +77,14 @@ describe("languageStore", () => {
       systemLanguages: ["en-US"],
       forcedLocale: "zh-CN",
     });
-    expect(languageStore.getSnapshot()).toEqual({ preference: "system", locale: "zh-CN" });
+    // Laqta defaults to Arabic on a first visit, so the forced test locale picks
+    // the dictionary while the stored preference stays the Arabic default.
+    expect(languageStore.getSnapshot()).toEqual({ preference: "ar", locale: "zh-CN" });
+  });
+
+  it("opens in Arabic on a first visit, whatever the browser language is", () => {
+    initLanguage({ storage: memoryStorage(), systemLanguages: ["en-US"] });
+    expect(languageStore.getSnapshot()).toEqual({ preference: "ar", locale: "ar" });
   });
 });
 

@@ -90,6 +90,6 @@ describe("WatchFoldersPanel", () => {
 
   it("explains itself off desktop", () => {
     render(<WatchFoldersPanel />);
-    expect(screen.getByText(/available in the OpenReel desktop app/)).toBeTruthy();
+    expect(screen.getByText(/available in the لقطة desktop app/)).toBeTruthy();
   });
 });

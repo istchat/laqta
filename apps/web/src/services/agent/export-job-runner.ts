@@ -198,7 +198,7 @@ export async function deliver(result: JobResult, params: Record<string, unknown>
           ? `The export finished but could not be placed at ${outputPath}: file placement is not available.${" "}The rendered file is still at ${tempPath}.`
           : `The export finished but could not be placed at ${outputPath}: no rendered file was reported.`,
         "UNSUPPORTED",
-        "outputPath needs the OpenReel desktop app. Omit outputPath to use the returned path.",
+        "outputPath needs the لقطة desktop app. Omit outputPath to use the returned path.",
       );
     }
     return result;
@@ -247,7 +247,7 @@ export async function deliver(result: JobResult, params: Record<string, unknown>
 /** export_video with codec / HDR / size / preset options: same encoder path as the Export dialog's queue. */
 async function runExtendedVideoExport(params: Record<string, unknown>): Promise<JobResult> {
   if (typeof window === "undefined" || window.openreel?.platform !== "desktop") {
-    return describeFailure("Export options beyond format and loudness need the desktop app.", "UNSUPPORTED", "Run OpenReel desktop, or call export_video with only format and targetLufs.");
+    return describeFailure("Export options beyond format and loudness need the desktop app.", "UNSUPPORTED", "Run لقطة desktop, or call export_video with only format and targetLufs.");
   }
   const project = useProjectStore.getState().getFullProject();
   let built: ReturnType<typeof buildVideoExportSettings>;

@@ -32,8 +32,8 @@ function bridge(): FsBridge | null {
 
 export function describeHolder(holder: ProjectLockHolder | null): string {
   if (!holder) return "another window";
-  if (holder.sameApp) return "another OpenReel window";
-  const who = holder.user ? `${holder.user}${holder.sameHost ? "" : ` on ${holder.host}`}` : holder.sameHost ? "another OpenReel instance" : holder.host;
+  if (holder.sameApp) return "another لقطة window";
+  const who = holder.user ? `${holder.user}${holder.sameHost ? "" : ` on ${holder.host}`}` : holder.sameHost ? "another لقطة instance" : holder.host;
   return holder.sameHost && holder.user ? `another OpenReel instance (${who})` : who;
 }
 

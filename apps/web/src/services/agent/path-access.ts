@@ -26,7 +26,7 @@ export function createLocalFileAccess(): LocalFileAccess | undefined {
 export function requireLocalFileAccess(): LocalFileAccess {
   const access = createLocalFileAccess();
   if (!access) {
-    throw new HostFileError("UNSUPPORTED", "Local file access is only available in the OpenReel desktop app.", "Run OpenReel desktop.");
+    throw new HostFileError("UNSUPPORTED", "Local file access is only available in the لقطة desktop app.", "Run لقطة desktop.");
   }
   return access;
 }

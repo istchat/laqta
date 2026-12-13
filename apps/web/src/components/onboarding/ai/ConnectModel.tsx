@@ -18,7 +18,7 @@ import type { OpenReelOllamaProbeResult } from "../../../types/global";
 import { useT } from "@openreel/i18n/react";
 
 export const KEY_EXPLAINER =
-  "An API key is like a password that lets OpenReel use an AI service. You create one on your provider's website and pay them directly for usage. Check their pricing page. OpenReel never sees your key.";
+  "An API key is like a password that lets لقطة use an AI service. You create one on your provider's website and pay them directly for usage. Check their pricing page. لقطة never sees your key.";
 export const PRIVACY_LINE =
   "Your key stays on this computer. Only your prompt and a text summary of your project are sent.";
 

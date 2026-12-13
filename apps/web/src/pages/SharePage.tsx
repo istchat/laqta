@@ -193,7 +193,7 @@ export const SharePage: React.FC<SharePageProps> = ({ shareId }) => {
           <span className="font-normal text-xs text-text-muted">
             {t("Made with")}{" "}
             <Button asChild variant="link" className="h-auto p-0 text-xs text-primary hover:underline">
-              <a href="#/editor">Open Reel Video</a>
+              <a href="#/editor">لقطة</a>
             </Button>
           </span>
         </div>

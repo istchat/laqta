@@ -132,7 +132,7 @@ export const TextToSpeechPanel: React.FC = () => {
       {!hasElevenLabsKey && (
         <Card className="min-w-0 rounded-[7px] shadow-none bg-status-warning/10 text-fg p-2 border border-amber-500/30">
           <span className="font-normal text-[10px] text-amber-400">
-            {t("Add your ElevenLabs API key to enable speech generation. OpenReel no longer hosts a speech server.")}
+            {t("Add your ElevenLabs API key to enable speech generation. لقطة no longer hosts a speech server.")}
           </span>
         </Card>
       )}

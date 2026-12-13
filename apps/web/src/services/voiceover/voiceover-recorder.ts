@@ -209,7 +209,7 @@ async function ensureDesktopMicrophone(): Promise<void> {
         "blocked",
         status === "restricted"
           ? "Microphone access is restricted on this computer by a system policy."
-          : "Microphone access is turned off for OpenReel. Allow it in your system privacy settings, then try again.",
+          : "Microphone access is turned off for لقطة. Allow it in your system privacy settings, then try again.",
       );
     }
   } catch (reason) {

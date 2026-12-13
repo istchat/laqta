@@ -287,7 +287,7 @@ export function setMediaVrProperties(mediaIds: readonly string[], vr: VrProperti
  */
 export function setRawSourceSettings(mediaId: string, settings: Partial<RawSourceSettings>): Promise<CommandOutcome> {
   const item = project().mediaLibrary.items.find((i) => i.id === mediaId);
-  if (!item?.raw?.settings) return Promise.resolve(fail("RAW Source Settings apply only to camera RAW stills that OpenReel develops (DNG)."));
+  if (!item?.raw?.settings) return Promise.resolve(fail("RAW Source Settings apply only to camera RAW stills that لقطة develops (DNG)."));
   if (rawSettingsEqual(normalizeRawSettings(settings, item.raw.settings), item.raw.settings)) return Promise.resolve({ success: true });
   return organize({ label: "RAW Source Settings", itemPatches: { [mediaId]: { rawSettings: settings } } });
 }

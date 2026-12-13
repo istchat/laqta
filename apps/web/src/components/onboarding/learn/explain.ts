@@ -17,7 +17,7 @@ export function isAiConnected(): boolean {
 export function buildExplainPrompt(lesson: LessonDef): string {
   const step = lessonTextToString(lesson.instruction, resolveLessonKeys());
   return [
-    "I'm learning OpenReel. Please only explain. Do not edit, add, move or delete anything in my project, and do not use any editing tools.",
+    "I'm learning لقطة. Please only explain. Do not edit, add, move or delete anything in my project, and do not use any editing tools.",
     `In two or three short, plain sentences, tell me ${lesson.explainTopic}.`,
     `The lesson I'm on says: "${step}"`,
   ].join(" ");

@@ -10,9 +10,9 @@ describe("web editor device gate", () => {
     expect(isMobileBrowser({ userAgent: "Macintosh", maxTouchPoints: 0 })).toBe(false);
     expect(isMobileBrowser({ userAgent: "Windows NT", maxTouchPoints: 10 })).toBe(false);
   });
-  it("sends users to both native listings", () => {
+  it("tells a phone visitor to open the editor on a computer and offers no other app", () => {
     render(<MobileBlocker mobile />);
-    expect(screen.getByRole("link", { name: "App Store" }).getAttribute("href")).toContain("id6770714857");
-    expect(screen.getByRole("link", { name: "Google Play" }).getAttribute("href")).toContain("id=com.pythonxi.openreelvideo");
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getByRole("heading").textContent).toMatch(/computer/i);
   });
 });
