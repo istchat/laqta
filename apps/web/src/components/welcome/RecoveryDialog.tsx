@@ -24,6 +24,7 @@ import {
 } from "@openreel/ui";
 import type { AutoSaveMetadata } from "../../services/auto-save";
 import { useT } from "@openreel/i18n/react";
+import { projectDisplayName } from "@openreel/i18n";
 
 interface Props {
   saves: AutoSaveMetadata[];
@@ -31,15 +32,16 @@ interface Props {
   onDismiss: () => void;
   onClearAll?: () => void | Promise<void>;
 }
-const dateFormatter = new Intl.DateTimeFormat(undefined, {
-  month: "short",
-  day: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-});
 function formatDate(timestamp: number): string {
   try {
-    return dateFormatter.format(timestamp);
+    // Follow the app language, not the browser's, so dates read Arabic in an Arabic UI.
+    const locale = document.documentElement.lang || undefined;
+    return new Intl.DateTimeFormat(locale, {
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(timestamp);
   } catch {
     return translateNow("Unknown date");
   }
@@ -184,7 +186,7 @@ export function RecoveryDialog({
           <Button
             variant="ghost"
             type="button"
-            aria-label={t("Recover {name}", { name: latest.projectName })}
+            aria-label={t("Recover {name}", { name: projectDisplayName(latest.projectName) })}
             disabled={busy}
             onClick={() => void recover(latest.id)}
             className="group block h-auto w-full min-w-0 whitespace-normal rounded-xl border border-border bg-bg-2 p-4 text-left hover:border-primary/50 hover:bg-bg-3 disabled:opacity-70"
@@ -192,7 +194,7 @@ export function RecoveryDialog({
             <span className="mb-3 flex items-center gap-3">
               <FileVideo size={20} aria-hidden className="shrink-0 text-fg-3" />
               <span className="truncate text-xs font-medium leading-5 text-fg">
-                {latest.projectName}
+                {projectDisplayName(latest.projectName)}
               </span>
             </span>
             <span className="flex flex-wrap items-center gap-2 text-sm text-fg-3">
@@ -270,7 +272,7 @@ export function RecoveryDialog({
                         variant="ghost"
                         key={save.id}
                         type="button"
-                        aria-label={t("Recover {name}", { name: save.projectName })}
+                        aria-label={t("Recover {name}", { name: projectDisplayName(save.projectName) })}
                         disabled={busy}
                         onClick={() => void recover(save.id)}
                         className="group block h-auto w-full min-w-0 whitespace-normal rounded-lg border border-border bg-bg-2 p-3 text-left hover:bg-bg-3 disabled:opacity-70"
@@ -278,7 +280,7 @@ export function RecoveryDialog({
                         <span className="flex items-center justify-between gap-2">
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-medium text-fg">
-                              {save.projectName}
+                              {projectDisplayName(save.projectName)}
                             </span>
                             <span className="mt-1 block text-xs text-fg-3">
                               {formatDate(save.timestamp)}
