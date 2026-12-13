@@ -53,7 +53,7 @@ function MobileAIComposer({ draft, onDraftChange, open }: { draft: string; onDra
     if (useChatStore.getState().messages === before) onDraftChange(current => current || text);
   };
   return <div className="mobile-ai-composer">
-    <div className="mobile-ai-suggestions">{["Add music", "Make it vertical", "Fix the audio", "Add B-roll"].map(text => <Button key={text} variant="secondary" disabled={busy} onClick={() => onDraftChange(text)}>{text}</Button>)}</div>
+    <div className="mobile-ai-suggestions">{["Add music", "Make it vertical", "Fix the audio", "Add B-roll"].map(text => <Button key={text} variant="secondary" disabled={busy} onClick={() => onDraftChange(text)}>{t(text)}</Button>)}</div>
     <div className="mobile-ai-input">
       <Textarea aria-label={t("Describe an edit")} placeholder={t("Describe an edit…")} value={draft} rows={1} onChange={event => onDraftChange(event.currentTarget.value)}
         onKeyDown={event => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); submit(); } }}/>
