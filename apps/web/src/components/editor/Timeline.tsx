@@ -53,7 +53,6 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { useProjectStore } from "../../stores/project-store";
 import { useTimelineStore, ZOOM_PRESETS } from "../../stores/timeline-store";
 import { useCompactEditor } from "../../hooks/useCompactEditor";
-import { usePhonePinchZoom } from "../../hooks/usePhonePinchZoom";
 import { usePhoneEditor } from "../../hooks/usePhoneEditor";
 import { usePhoneTimeline } from "./mobile/usePhoneTimeline";
 import { phoneTrackLayout, phoneKeyframesHeight, phoneDecorationScroll } from "./mobile/mobile-timeline-layout";
@@ -157,7 +156,6 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
   const headerWidth = phone ? 0 : compact ? 108 : 169;
   const containerRef = useRef<HTMLDivElement>(null);
   const tracksRef = useRef<HTMLDivElement>(null);
-  const phoneTimelineRef = useRef<HTMLDivElement>(null);
   const trackHeadersRef = useRef<HTMLDivElement>(null);
   const suppressNextBackgroundClickRef = useRef(false);
   const trackDragPointerYRef = useRef<number | null>(null);
@@ -323,7 +321,6 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
   const timelineInset = phone ? viewportWidth / 2 : 0;
   const scrollX = viewportScrollX - timelineInset;
   const onPhoneScroll = usePhoneTimeline(phone, tracksRef, pixelsPerSecond, viewportWidth);
-  usePhonePinchZoom(phoneTimelineRef, phone);
   const [phoneTrackScale, setPhoneTrackScale] = useState(1);
 
   const getTrackHeight = useCallback((id: string, type?: string, name?: string) => {
@@ -1492,7 +1489,6 @@ export const Timeline: React.FC<{ onOpenMedia?: () => void }> = ({ onOpenMedia }
 
   return (
     <div
-      ref={phoneTimelineRef}
       data-tour="timeline"
       data-phone-timeline={phone || undefined}
       style={{ "--track-header-width": `${headerWidth}px` } as React.CSSProperties}

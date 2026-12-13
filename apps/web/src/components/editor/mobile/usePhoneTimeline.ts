@@ -100,11 +100,33 @@ export function usePhoneTimeline(
   useEffect(() => {
     const element = viewport.current;
     if (!phone || !element) return;
-    let initial: { distance: number; zoom: number } | null = null;
+    // One pinch implementation for the phone timeline. Committing zoom and
+    // scroll per touchmove re-rendered the whole timeline on every move (21 long
+    // tasks and 24 scroll events per gesture at 6x throttle), so the gesture now
+    // previews with a CSS scale and the store is told once, on release.
+    let initial: { distance: number; zoom: number; scrollLeft: number; midX: number } | null = null;
+    let lastZoom = 0;
+    let lanes: HTMLElement | null = null;
+    let ruler: HTMLElement | null = null;
     const distance = (touches: TouchList) => Math.hypot(
       touches[0].clientX - touches[1].clientX,
       touches[0].clientY - touches[1].clientY,
     );
+    const lanesElement = () => {
+      const tracks = element.querySelectorAll<HTMLElement>("[data-phone-track]");
+      if (!tracks.length) return null;
+      const last = tracks[tracks.length - 1];
+      let node: HTMLElement | null = tracks[0].parentElement;
+      while (node && node !== element) {
+        if (node.contains(last)) return node;
+        node = node.parentElement;
+      }
+      return tracks[0].parentElement;
+    };
+    const clearPreview = () => {
+      if (lanes) { lanes.style.transform = ""; lanes.style.willChange = ""; }
+      if (ruler) ruler.style.transform = "";
+    };
     const start = (event: TouchEvent) => {
       if (event.touches.length !== 2) return;
       // A trim/move handle owns its finger until release. Do not change the
@@ -114,23 +136,48 @@ export function usePhoneTimeline(
       event.preventDefault();
       endScroll();
       pinching.current = true;
-      initial = { distance: Math.max(1, distance(event.touches)), zoom: useTimelineStore.getState().pixelsPerSecond };
+      const rect = element.getBoundingClientRect();
+      initial = {
+        distance: Math.max(1, distance(event.touches)),
+        zoom: useTimelineStore.getState().pixelsPerSecond,
+        scrollLeft: element.scrollLeft,
+        midX: (event.touches[0].clientX + event.touches[1].clientX) / 2 - rect.left,
+      };
+      lastZoom = initial.zoom;
+      lanes = lanesElement();
+      ruler = element.querySelector<HTMLElement>(".workspace-time-ruler");
+      if (lanes) lanes.style.willChange = "transform";
     };
     const move = (event: TouchEvent) => {
       if (!initial || event.touches.length !== 2) return;
       event.preventDefault();
-      const state = useTimelineStore.getState();
       const zoom = Math.max(ZOOM_PRESETS.MIN, Math.min(ZOOM_PRESETS.MAX,
         initial.zoom * distance(event.touches) / initial.distance));
-      state.setZoom(zoom);
-      // The playhead remains the anchor as the thumbnails spread beneath it.
-      element.scrollLeft = state.playheadPosition * zoom;
-      state.setScrollX(element.scrollLeft);
+      lastZoom = zoom;
+      const applied = zoom / initial.zoom;
+      if (lanes) {
+        lanes.style.transformOrigin = "left top";
+        lanes.style.transform = `scaleX(${applied})`;
+      }
+      if (ruler) {
+        ruler.style.transformOrigin = "left top";
+        ruler.style.transform = `scaleX(${applied})`;
+      }
     };
     const end = (event: TouchEvent) => {
       if (event.touches.length >= 2) return;
+      const gesture = initial;
       initial = null;
       pinching.current = false;
+      clearPreview();
+      if (!gesture) return;
+      // The preview scaled by the last ratio; commit the zoom the gesture ended on.
+      const finalZoom = lastZoom || gesture.zoom;
+      const state = useTimelineStore.getState();
+      const anchor = (gesture.scrollLeft + gesture.midX) / gesture.zoom;
+      state.setZoom(finalZoom);
+      element.scrollLeft = Math.max(0, anchor * finalZoom - gesture.midX);
+      state.setScrollX(element.scrollLeft);
     };
     element.addEventListener("touchstart", start, { passive: false });
     element.addEventListener("touchmove", move, { passive: false });
@@ -141,6 +188,7 @@ export function usePhoneTimeline(
       element.removeEventListener("touchmove", move);
       element.removeEventListener("touchend", end);
       element.removeEventListener("touchcancel", end);
+      clearPreview();
       pinching.current = false;
       endScroll();
     };
