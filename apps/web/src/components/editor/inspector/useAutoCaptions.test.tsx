@@ -6,7 +6,7 @@ import { createEmptyProject } from "../../../stores/project/project-helpers";
 import { useProjectStore } from "../../../stores/project-store";
 import { useTimelineStore } from "../../../stores/timeline-store";
 import { useUIStore } from "../../../stores/ui-store";
-import { useAutoCaptions, removeCaptionFillers } from "./useAutoCaptions";
+import { useAutoCaptions, removeCaptionFillers, stripNonSpeechTokens } from "./useAutoCaptions";
 import { loadAudioBuffer } from "../../../utils/load-audio-buffer";
 import { audioBufferToWhisperSamples } from "../../../utils/whisper-audio";
 
@@ -275,4 +275,17 @@ describe("shared caption session", () => {
 });
 describe("caption-only filler cleanup", () => {
   it.each([["Um, uh, hello.", "hello."], ["hello, um, there", "hello, there"], ["umbrella thumb uh-huh", "umbrella thumb uh-huh"], ["um", ""], ["uh… hello", "uh… hello"]])("cleans %s without deleting parts of other words", (text, expected) => expect(removeCaptionFillers(text)).toBe(expected));
+});
+
+describe("stripNonSpeechTokens", () => {
+  it("drops known markers and keeps the words around them", () => {
+    expect(stripNonSpeechTokens("[Music] بسم الله الرحمن الرحيم")).toBe("بسم الله الرحمن الرحيم");
+    expect(stripNonSpeechTokens("بسم الله [BLANK_AUDIO]")).toBe("بسم الله");
+    expect(stripNonSpeechTokens("[Music]")).toBe("");
+    expect(stripNonSpeechTokens("[Between]")).toBe("");
+  });
+  it("keeps a bracket that carries real words", () => {
+    expect(stripNonSpeechTokens("قال [يعني] كذا")).toBe("قال [يعني] كذا");
+    expect(stripNonSpeechTokens("[الفاتحة]")).toBe("[الفاتحة]");
+  });
 });
