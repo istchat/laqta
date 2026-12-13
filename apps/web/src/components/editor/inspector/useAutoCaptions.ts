@@ -500,6 +500,9 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     setIsTranscribing(true);
     setProgressMessage(translateNow("Matching the verses to the recitation…"));
     try {
+      // Quran mode owns its typography: mushaf words are never a highlighted subtitle.
+      setSelectedStyle("quran");
+      setHighlightWords(false);
       const ayahs = await fetchRange(range.surah, range.first, range.last);
       const placed = alignAyahs(
         ayahs,
