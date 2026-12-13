@@ -276,3 +276,13 @@ html[lang="ar"] .font-mono,
 html[dir="rtl"] .font-mono {
   font-family: "Inter", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+/* Phone app: the page itself never zooms. A pinch that scales the whole shell
+   reads as broken, and the editor owns its own pinch gesture. Scoped to the
+   phone flag so the desktop layout keeps normal browser zoom. */
+html[data-phone="true"],
+html[data-phone="true"] body { touch-action: pan-x pan-y; }
+/* iOS zooms the page on focus for any field under 16px, whatever touch-action says. */
+html[data-phone="true"] input,
+html[data-phone="true"] textarea,
+html[data-phone="true"] [contenteditable="true"] { font-size: 16px; }

@@ -1,5 +1,5 @@
 import { isMobileBrowser } from "../components/MobileBlocker";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 const PHONE_QUERY = "(max-width: 600px) and (hover: none) and (pointer: coarse)";
 const subscribe = (change: () => void) => {
@@ -7,6 +7,22 @@ const subscribe = (change: () => void) => {
   query.addEventListener("change", change);
   return () => query.removeEventListener("change", change);
 };
+
+/**
+ * Marks the document as a phone app while phone mode is on, so global CSS can
+ * stop the page itself zooming (a pinch that scales the whole shell reads as
+ * broken). Removed for the desktop layout, where browser zoom is normal.
+ */
+export function usePhoneDocumentFlag(): boolean {
+  const phone = usePhoneEditor();
+  useEffect(() => {
+    const root = document.documentElement;
+    if (phone) root.dataset.phone = "true";
+    else delete root.dataset.phone;
+    return () => { delete root.dataset.phone; };
+  }, [phone]);
+  return phone;
+}
 
 export function usePhoneEditor(): boolean {
   const compact = useSyncExternalStore(subscribe,

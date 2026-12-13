@@ -16,6 +16,7 @@ import { isDesktopRuntime } from "./components/onboarding/shell/useOnboardingGat
 import { useRouter } from "./hooks/use-router";
 import { useCollabInvite } from "./hooks/useCollabInvite";
 import { useProjectRecovery } from "./hooks/useProjectRecovery";
+import { usePhoneDocumentFlag } from "./hooks/usePhoneEditor";
 import { SOCIAL_MEDIA_PRESETS, type SocialMediaCategory } from "@openreel/core";
 
 import { getLoadedEditor, loadEditorModule } from "./editor-loader";
@@ -78,6 +79,7 @@ const PRESET_DIMENSIONS: Record<string, SocialMediaCategory> = {
 
 function App() {
   const t = useT();
+  usePhoneDocumentFlag();
   const activeModal = useUIStore((state) => state.activeModal);
   const closeModal = useUIStore((state) => state.closeModal);
   const skipWelcomeScreen = useUIStore((state) => state.skipWelcomeScreen);
