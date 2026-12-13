@@ -270,6 +270,17 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
   const [contextMenuOpen, setContextMenuOpen] = useState(false);
   const moveCommitRafRef = useRef<number | null>(null);
   const pendingCommitRef = useRef<(() => void) | null>(null);
+  // Drag feedback (offset, invalid-drop tint, snap line) is React state, so a
+  // raw pointermove wrote it on every event: several renders per frame of the
+  // whole clip subtree on a phone. Coalesce it to one write per frame, the same
+  // way the store commit is coalesced.
+  const pendingUiRef = useRef<{ y: number | null; invalid: boolean | null; snap: number | null; snapDirty: boolean }>({ y: null, invalid: null, snap: null, snapDirty: false });
+  const flushPendingUi = () => {
+    const ui = pendingUiRef.current;
+    if (ui.y !== null) { setDragYOffset(ui.y); ui.y = null; }
+    if (ui.invalid !== null) { setIsInvalidDrop(ui.invalid); ui.invalid = null; }
+    if (ui.snapDirty) { onSnapIndicator(ui.snap); ui.snapDirty = false; }
+  };
 
   // Drag-drop highlight state: "effect" when an effect is hovered over
   // the clip body, "transition-left" / "transition-right" when a
@@ -687,6 +698,7 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
       moveCommitRafRef.current = null;
       const commit = pendingCommitRef.current;
       pendingCommitRef.current = null;
+      flushPendingUi();
       commit?.();
     };
 
@@ -716,7 +728,7 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
       const currentScrollTop = timelineRef.current?.scrollTop || 0;
       const scrollDelta = currentScrollTop - dragStartRef.current.scrollTop;
       const yDelta = (e.clientY - dragStartRef.current.mouseY) + scrollDelta;
-      setDragYOffset(yDelta);
+      pendingUiRef.current.y = yDelta;
 
       const scrollTop = timelineRef.current?.scrollTop || 0;
       const mouseY = e.clientY - timelineRect.top + scrollTop - trackTopInset;
@@ -730,7 +742,7 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
         if (!hoveredTrack.locked && hoveredTrack.id !== track.id) targetTrackId = hoveredTrack.id;
       }
 
-      setIsInvalidDrop(hoveredTrackIsLocked);
+      pendingUiRef.current.invalid = hoveredTrackIsLocked;
 
       pendingDropRef.current = { time: snapResult.time, targetTrackId };
 
@@ -776,10 +788,14 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
         );
       }
 
-      onSnapIndicator(snapResult.snapped && snapResult.snapPoint ? snapResult.snapPoint.time : null);
+      pendingUiRef.current.snap = snapResult.snapped && snapResult.snapPoint ? snapResult.snapPoint.time : null;
+      pendingUiRef.current.snapDirty = true;
+      // The first move must show its feedback now, not a frame later.
+      if (firstMove) flushPendingUi();
     };
 
     const handleMouseUp = async (upEvent?: MouseEvent) => {
+      flushPendingUi();
       if (upEvent && "altKey" in upEvent)
         dropModifiersRef.current = { altKey: upEvent.altKey, metaKey: upEvent.metaKey, ctrlKey: upEvent.ctrlKey };
       if (animationFrameId !== null) {
