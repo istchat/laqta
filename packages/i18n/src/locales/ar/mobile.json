@@ -262,5 +262,10 @@
   "Could not load the verses.": "تعذّر تحميل الآيات.",
   "Quran": "المصحف",
   "Surah": "السورة",
-  "This verse may not match the recitation": "قد لا تطابق هذه الآية التلاوة"
+  "This verse may not match the recitation": "قد لا تطابق هذه الآية التلاوة",
+  "Missing fonts (": "خطوط مفقودة (",
+  "These fonts are not available on this device and will be substituted.": "هذه الخطوط غير متاحة على هذا الجهاز وسيُستبدل بها.",
+  "in": "في",
+  " and {value} more": " و{value} غيرها",
+  "; falls back to": "؛ يُستبدل بـ"
 }
