@@ -3,7 +3,7 @@
 // merged catalog from those files. The per-screen files are the source of
 // truth; <locale>.json stays as the merged artifact the runtime loads today,
 // so nothing changes at runtime while the language work becomes per screen.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -75,9 +75,17 @@ for (const locale of ["en", "ar"]) {
   const dir = join(src, "locales", locale);
   mkdirSync(dir, { recursive: true });
   for (const [bucket, keys] of groups) {
+    const path = join(dir, `${bucket}.json`);
+    // The per-screen file wins over the merged catalog: that is where a screen's
+    // translations are edited, and the catalog is only its projection.
+    const existing = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
     const out = {};
-    for (const k of keys.sort()) if (k in dict) out[k] = dict[k];
-    writeFileSync(join(dir, `${bucket}.json`), JSON.stringify(out, null, 2) + "\n");
+    for (const k of keys.sort()) {
+      if (k in existing) out[k] = existing[k];
+      else if (k in dict) out[k] = dict[k];
+    }
+    for (const [k, v] of Object.entries(existing)) if (!(k in out)) out[k] = v;
+    writeFileSync(path, JSON.stringify(Object.fromEntries(Object.keys(out).sort().map(k => [k, out[k]])), null, 2) + "\n");
   }
 }
 
@@ -90,9 +98,10 @@ for (const locale of ["en", "ar"]) {
   }
   const sorted = Object.fromEntries(Object.keys(merged).sort().map(k => [k, merged[k]]));
   const original = JSON.parse(readFileSync(join(src, `${locale}.json`), "utf8"));
-  const a = JSON.stringify(sorted), b = JSON.stringify(Object.fromEntries(Object.keys(original).sort().map(k => [k, original[k]])));
+  const lost = Object.keys(original).filter(k => !(k in sorted) || sorted[k] !== original[k]);
+  const a = JSON.stringify(lost), b = JSON.stringify([]);
   if (a !== b) {
-    console.error(`MISMATCH ${locale}: merged ${Object.keys(sorted).length} vs original ${Object.keys(original).length}`);
+    console.error(`MISMATCH ${locale}: ${lost.length} keys lost or changed, e.g. ${lost.slice(0,3).join(" | ")}`);
     process.exit(1);
   }
   writeFileSync(join(src, `${locale}.json`), JSON.stringify(sorted, null, 2) + "\n");
