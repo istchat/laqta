@@ -34,6 +34,9 @@ export function MobileCaptionSheet({ open, onOpenChange, controls: c, manualEdit
     return () => window.removeEventListener("resize", resize);
   }, []);
   const [mode, setMode] = useState("auto");
+  const [surah, setSurah] = useState("1");
+  const [ayahFrom, setAyahFrom] = useState("1");
+  const [ayahTo, setAyahTo] = useState("7");
   const [manualDraft, setManualDraft] = useState("");
   const [addingManual, setAddingManual] = useState(false);
   const [manualError, setManualError] = useState("");
@@ -91,7 +94,17 @@ export function MobileCaptionSheet({ open, onOpenChange, controls: c, manualEdit
             {c.languageMismatch && !busy && <div role="status" className="mobile-caption-status"><p>{t("This clip does not sound like Arabic speech. Pick another spoken language, or add the transcript anyway.")}</p><div className="flex gap-2"><Button className="mobile-caption-secondary" onClick={c.dismissLanguageMismatch}>{t("Try another language")}</Button><Button className="mobile-caption-secondary" onClick={c.acceptMismatchedTranscript}>{t("Add anyway")}</Button></div></div>}
             {c.noSpeech && !busy && <div role="status" className="mobile-caption-status"><p>{t("No speech was found in this clip. Try again, or pick another clip from the timeline.")}</p><Button className="mobile-caption-secondary" onClick={() => { c.dismissNoSpeech(); void c.handleTranscribe(); }}>{t("Try again")}</Button></div>}
             {c.segments.length > 0 && <div className="mobile-caption-review" aria-label={t("Generated caption review")}><p>{t("Review captions ·")} {c.sourceName}</p><div>{c.segments.map((segment, i) => <p key={`${segment.startTime}-${i}`}><span>{segment.startTime.toFixed(1)}s</span> {segment.text}</p>)}</div></div>}
-            <Button className="mobile-caption-primary" disabled={busy || c.mutationBlocked || (!c.segments.length && !c.canTranscribe)} onClick={() => void (c.segments.length ? c.handleAddToTimeline() : c.handleTranscribe())}>{c.isAdding ? t("Adding captions…") : c.isTranscribing || c.workerState === "loading" ? t("Generating captions…") : c.segments.length ? t("Add captions to timeline") : t("Generate captions")}</Button>
+            {c.segments.length > 0 && <div className="mobile-caption-status" aria-label={t("Quran text")}>
+              <p>{t("Take the words from the mushaf, and the timing from the recitation.")}</p>
+              <div className="flex items-center gap-2">
+                <label className="flex-1"><span className="sr-only">{t("Surah number")}</span><input aria-label={t("Surah number")} inputMode="numeric" value={surah} onChange={event => setSurah(event.currentTarget.value)} style={{ fontSize: 16 }} className="w-full rounded border border-border bg-bg-2 px-2 py-1"/></label>
+                <label className="flex-1"><span className="sr-only">{t("From ayah")}</span><input aria-label={t("From ayah")} inputMode="numeric" value={ayahFrom} onChange={event => setAyahFrom(event.currentTarget.value)} style={{ fontSize: 16 }} className="w-full rounded border border-border bg-bg-2 px-2 py-1"/></label>
+                <label className="flex-1"><span className="sr-only">{t("To ayah")}</span><input aria-label={t("To ayah")} inputMode="numeric" value={ayahTo} onChange={event => setAyahTo(event.currentTarget.value)} style={{ fontSize: 16 }} className="w-full rounded border border-border bg-bg-2 px-2 py-1"/></label>
+              </div>
+              <Button className="mobile-caption-secondary" disabled={busy} onClick={() => void c.applyQuranVerses({ surah: Number(surah), first: Number(ayahFrom), last: Number(ayahTo) })}>{t("Use the mushaf text")}</Button>
+              {c.quranQuality?.suspect && <p role="status" className="text-red-400">{t("Only {confident} of {total} verses matched the recitation. Check the surah and the ayah range.", { confident: String(c.quranQuality.confident), total: String(c.quranQuality.total) })}</p>}
+            </div>}
+            <Button className="mobile-caption-primary" disabled={busy || c.mutationBlocked || Boolean(c.quranQuality?.suspect) || (!c.segments.length && !c.canTranscribe)} onClick={() => void (c.segments.length ? c.handleAddToTimeline() : c.handleTranscribe())}>{c.isAdding ? t("Adding captions…") : c.isTranscribing || c.workerState === "loading" ? t("Generating captions…") : c.segments.length ? t("Add captions to timeline") : t("Generate captions")}</Button>
             {(c.isTranscribing || c.workerState === "loading") && <Button variant="secondary" className="mobile-caption-secondary" onClick={c.cancel}>{t("Cancel")}</Button>}
             {c.progressMessage && <p role="status" className="mobile-caption-status">{c.progressMessage}</p>}
             {!c.canTranscribe && !c.segments.length && !busy && <p className="mobile-caption-status">{t("Select a connected video or audio clip to generate captions.")}</p>}

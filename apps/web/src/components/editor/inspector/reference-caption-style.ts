@@ -9,6 +9,9 @@ export function getReferenceCaptionStyle(preset: string, frameHeight: number): P
     case "pop-words": return { ...base, fontWeight: 800, color: "#111111", backgroundColor: "#f5d547" };
     case "bold": return { ...base, fontWeight: 900, strokeColor: "#000000", strokeWidth: fontSize / 9 };
     case "minimal": return { ...base, fontWeight: 500 };
+    // Quran: mushaf typography. Amiri, no box, smaller than a spoken caption, cream on
+    // the picture so the verse reads as text rather than as a subtitle card.
+    case "quran": return { ...base, fontFamily: "Amiri", fontSize: Math.max(12, frameHeight * 64 / 1080), fontWeight: 400, color: "#f7f2e4", backgroundColor: "transparent" };
     default: return undefined;
   }
 }

@@ -11,6 +11,7 @@ import { usePhoneEditor } from "../../../hooks/usePhoneEditor";
 import { DEFAULT_WHISPER_MODEL, WHISPER_MODELS, isWhisperModelKey, type WhisperModelKey } from "../../../workers/whisper-models";
 import { isDesktopRenderer } from "../../../workers/whisper-threads";
 import { translateNow } from "@openreel/i18n/translate";
+import { alignAyahs, alignmentQuality, fetchRange } from "../../../services/quran";
 
 export const CAPTION_STYLE_PRESETS = [
   "pop-words",
@@ -19,6 +20,7 @@ export const CAPTION_STYLE_PRESETS = [
   "bold",
   "cinematic",
   "minimal",
+  "quran",
 ] as const;
 export const WHISPER_LANGUAGES = [
   { code: "ar", name: "Arabic" },
@@ -114,6 +116,8 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   // The decoder happily returns English-ish tokens for Arabic audio; catch that
   // instead of offering it as a caption.
   const [languageMismatch, setLanguageMismatch] = useState<CaptionTranscriptSegment[] | null>(null);
+  // Quran mode: the words come from the mushaf, the clock from the transcript.
+  const [quranQuality, setQuranQuality] = useState<{ confident: number; total: number; suspect: boolean } | null>(null);
 
   const selectedItems = useUIStore((state) => state.selectedItems);
   const resolvedClipId =
@@ -490,6 +494,40 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     }
   }, [canTranscribe, sources, sourceTrackId, sourceLabel, projectId, releaseWorker, runWorker, selectedModel, sourceIsCurrent, workerState]);
 
+  const applyQuranVerses = useCallback(async (range: { surah: number; first: number; last: number }) => {
+    if (!segments.length || busyRef.current) return;
+    busyRef.current = true;
+    setIsTranscribing(true);
+    setProgressMessage(translateNow("Matching the verses to the recitation…"));
+    try {
+      const ayahs = await fetchRange(range.surah, range.first, range.last);
+      const placed = alignAyahs(
+        ayahs,
+        segments.map((segment) => ({ text: segment.text, start: segment.startTime, end: segment.endTime })),
+      );
+      const quality = alignmentQuality(placed);
+      setQuranQuality(quality);
+      const toArabicDigits = (value: number) => String(value).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+      setSegments(placed.map((verse, index) => ({
+        // The mushaf supplies the words; the number sits in the ayah marker, and an
+        // uncertain verse carries a visible mark rather than a quiet guess.
+        text: `${verse.confident ? "" : "؟ "}﴿${toArabicDigits(range.first + index)}﴾ ${verse.text}`,
+        startTime: verse.start,
+        endTime: verse.end,
+        confidence: verse.confident ? 1 : 0.5,
+        sourceClipId: segments[0]?.sourceClipId ?? "",
+      })));
+      setProgressMessage(quality.suspect
+        ? translateNow("Only {confident} of {total} verses matched the recitation. Check the surah and the ayah range.", { confident: String(quality.confident), total: String(quality.total) })
+        : translateNow("Captions are ready to add"));
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : translateNow("Could not load the verses."));
+    } finally {
+      busyRef.current = false;
+      setIsTranscribing(false);
+    }
+  }, [segments]);
+
   const handleAddToTimeline = useCallback(async () => {
     const owner = ownerRef.current;
     if (!owner || segments.length === 0 || busyRef.current) return;
@@ -558,6 +596,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
       setLanguageMismatch(null);
       setProgressMessage(translateNow("Captions are ready to add"));
     },
+    applyQuranVerses, quranQuality, clearQuranQuality: () => setQuranQuality(null),
     canTranscribe, referenceTextStyle, referenceStyles, highlightWords, setHighlightWords, removeFillers, setRemoveFillers, cancel,
     sourceCount: sources.length,
     sourceName: ownerRef.current
