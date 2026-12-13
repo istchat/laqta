@@ -185,5 +185,8 @@
   "fps ·": "إطار/ث ·",
   "preset": "إعداد مسبق",
   "will use the new file (": "سيستخدم الملف الجديد (",
-  "{value} fps": "{value} إطار/ث"
+  "{value} fps": "{value} إطار/ث",
+  "This part of the editor could not load": "تعذّر تحميل هذا الجزء من المحرر",
+  "Try again. If it keeps happening, reopen the project: your saved work is not affected.": "أعد المحاولة. وإن تكرر الأمر فأعد فتح المشروع: عملك المحفوظ لم يتأثر.",
+  "Try again": "أعد المحاولة"
 }

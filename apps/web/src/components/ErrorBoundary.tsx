@@ -7,6 +7,8 @@ interface ErrorBoundaryProps {
   children: React.ReactNode;
   fallback?: React.ReactNode;
   onError?: (error: Error, errorInfo: React.ErrorInfo) => void;
+  /** Panel label, used in the log line so a caught error names its panel. */
+  name?: string;
 }
 
 interface ErrorBoundaryState {
@@ -28,7 +30,11 @@ export class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
-    console.error("[ErrorBoundary] Component error:", error, errorInfo);
+    console.error(
+      `[ErrorBoundary] ${this.props.name ?? "panel"} failed to render:`,
+      error?.message ?? error,
+      errorInfo.componentStack,
+    );
     this.props.onError?.(error, errorInfo);
   }
 
@@ -45,13 +51,13 @@ export class ErrorBoundary extends React.Component<
       return (
         <div className="flex flex-col items-center justify-center p-8 text-center bg-background-secondary/50 rounded-lg m-2">
           <span className="font-medium text-red-400 text-sm mb-2">
-            {translateNow("Something went wrong")}
+            {translateNow("This part of the editor could not load")}
           </span>
           <span className="font-normal text-text-muted text-xs mb-4 max-w-xs">
-            {this.state.error?.message || translateNow("An unexpected error occurred")}
+            {translateNow("Try again. If it keeps happening, reopen the project: your saved work is not affected.")}
           </span>
-          <Button onClick={this.handleRetry} type="button" aria-label={translateNow("Retry")} className="inline-flex min-w-0 items-center justify-center gap-1.5 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-7 hover:text-fg px-4 py-2 bg-primary/20 hover:bg-primary/30 text-primary text-xs rounded transition-colors">
-            <span className="truncate">{translateNow("Retry")}</span>
+          <Button onClick={this.handleRetry} type="button" aria-label={translateNow("Try again")} className="inline-flex min-w-0 items-center justify-center gap-1.5 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-7 hover:text-fg px-4 py-2 bg-primary/20 hover:bg-primary/30 text-primary text-xs rounded transition-colors">
+            <span className="truncate">{translateNow("Try again")}</span>
           </Button>
         </div>
       );
@@ -73,15 +79,7 @@ export const PanelErrorBoundary: React.FC<PanelErrorBoundaryProps> = ({
   children,
   silent,
 }) => (
-  <ErrorBoundary
-    fallback={
-      silent ? <></> : <div className="flex-1 flex items-center justify-center p-4 text-center">
-        <span className="font-normal text-text-muted text-xs">
-          {translateNow("{name} failed to load. Please refresh the page.", { name })}
-        </span>
-      </div>
-    }
-  >
+  <ErrorBoundary name={name} fallback={silent ? <></> : undefined}>
     {children}
   </ErrorBoundary>
 );

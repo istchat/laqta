@@ -37,7 +37,9 @@ export function resolveCaptionSource(
   const fallback = clips.find(clip => eligible(clip.mediaId));
   return { clipIds: fallback ? [fallback.id] : [], sourceTrackId: undefined,
     sourceLabel: fallback ? media.get(fallback.mediaId)!.name : undefined,
-    summary: fallback ? `From ${media.get(fallback.mediaId)!.name}` : "Add dialogue to your timeline" };
+    summary: fallback
+      ? translateNow("From {name}", { name: media.get(fallback.mediaId)!.name })
+      : translateNow("Add dialogue to your timeline") };
 }
 
 /** Project versions can reuse source arrays, so cache the complete published version. */

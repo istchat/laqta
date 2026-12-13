@@ -1134,5 +1134,7 @@
   "{value} of render files across all projects.": "{value} من ملفات المعالجة في كل المشاريع.",
   "· Out": "· خروج",
   "لقطة AI": "لقطة AI",
-  "لقطة-hosted AI is not available in this installation": "ذكاء لقطة المستضاف غير متاح في هذا التنصيب"
+  "لقطة-hosted AI is not available in this installation": "ذكاء لقطة المستضاف غير متاح في هذا التنصيب",
+  "This part of the editor could not load": "تعذّر تحميل هذا الجزء من المحرر",
+  "Try again. If it keeps happening, reopen the project: your saved work is not affected.": "أعد المحاولة. وإن تكرر الأمر فأعد فتح المشروع: عملك المحفوظ لم يتأثر."
 }
