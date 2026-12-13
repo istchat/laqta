@@ -168,6 +168,10 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
   const [isPendingDrag, setIsPendingDrag] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
   const [dragYOffset, setDragYOffset] = useState(0);
+  // During a lone clip drag the clip follows the finger here and the project
+  // commits once on release: a store commit per frame re-rendered the whole
+  // editor, which is what made dragging heavy on a phone.
+  const [dragXOffset, setDragXOffset] = useState(0);
   const [isInvalidDrop, setIsInvalidDrop] = useState(false);
   const [isTrimming, setIsTrimming] = useState(false);
   const [trimEdge, setTrimEdge] = useState<"left" | "right" | null>(null);
@@ -274,9 +278,10 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
   // raw pointermove wrote it on every event: several renders per frame of the
   // whole clip subtree on a phone. Coalesce it to one write per frame, the same
   // way the store commit is coalesced.
-  const pendingUiRef = useRef<{ y: number | null; invalid: boolean | null; snap: number | null; snapDirty: boolean }>({ y: null, invalid: null, snap: null, snapDirty: false });
+  const pendingUiRef = useRef<{ x: number | null; y: number | null; invalid: boolean | null; snap: number | null; snapDirty: boolean }>({ x: null, y: null, invalid: null, snap: null, snapDirty: false });
   const flushPendingUi = () => {
     const ui = pendingUiRef.current;
+    if (ui.x !== null) { setDragXOffset(ui.x); ui.x = null; }
     if (ui.y !== null) { setDragYOffset(ui.y); ui.y = null; }
     if (ui.invalid !== null) { setIsInvalidDrop(ui.invalid); ui.invalid = null; }
     if (ui.snapDirty) { onSnapIndicator(ui.snap); ui.snapDirty = false; }
@@ -753,6 +758,7 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
       // dragging lag and eventually exhaust memory. We keep the latest move
       // in a ref and flush it once per frame.
       const moveTime = snapResult.time;
+      const loneDrag = !multiDragSnapshotRef.current.length && !batchDragSnapshotRef.current;
       // Keep the same origin as companion snapshots even when project updates
       // reinstall this effect during the gesture.
       const baseStartTime = dragStartTimeRef.current;
@@ -780,7 +786,11 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
           }
         }
       };
-      if (moveCommitRafRef.current === null) {
+      if (loneDrag) {
+        // Follow the finger in CSS; the store catches up on release.
+        pendingUiRef.current.x = (moveTime - dragStartTimeRef.current) * pixelsPerSecond;
+      }
+      if (moveCommitRafRef.current === null && !loneDrag) {
         // The activating move has just rendered the drag state in this frame's input phase; committing the first
         // move in the same frame's rAF stacked two timeline renders into one ~50 ms frame. It lands a frame later.
         moveCommitRafRef.current = requestAnimationFrame(
@@ -829,6 +839,10 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
         dragCommitRef.current = Promise.resolve(onMoveClip(clip.id, time, dropTrackId));
         await dragCommitRef.current;
       }
+      // The project now holds the dropped position; drop the visual offset so the
+      // clip does not move twice.
+      setDragXOffset(0);
+      setDragYOffset(0);
       // Resolve overlaps inside the drag's history group: one undo step.
       const origins = dragOriginsRef.current;
       dragOriginsRef.current = null;
@@ -1087,7 +1101,7 @@ const ClipComponentImpl: React.FC<ClipComponentProps> = ({
           }`}
           style={{
             transform: isDragging
-              ? `translate(${left}px, ${dragYOffset}px)`
+              ? `translate(${left + dragXOffset}px, ${dragYOffset}px)`
               : `translateX(${left}px)`,
             cursor: tool === "blade" ? "crosshair" : undefined,
             backgroundColor: clipLabel
