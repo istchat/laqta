@@ -13,6 +13,7 @@ describe("web editor device gate", () => {
   it("tells a phone visitor to open the editor on a computer and offers no other app", () => {
     render(<MobileBlocker mobile />);
     expect(screen.queryByRole("link")).toBeNull();
-    expect(screen.getByRole("heading").textContent).toMatch(/computer/i);
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.getByText(/opens on a computer/i)).toBeInTheDocument();
   });
 });

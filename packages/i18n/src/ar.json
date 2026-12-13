@@ -662,6 +662,7 @@
   "Text to speech": "تحويل النص إلى كلام",
   "The MCP server runs inside the لقطة desktop app, letting external AI clients (Claude Desktop, Cursor, Cline) edit your project. Open لقطة on desktop to configure it.": "يعمل خادم MCP داخل تطبيق OpenReel لسطح المكتب، ويتيح لعملاء الذكاء الاصطناعي الخارجيين (Claude Desktop وCursor وCline) تحرير مشروعك. افتح OpenReel على سطح المكتب لإعداده.",
   "The Media Browser needs the desktop app, or a browser that can open folders (Chrome, Edge). Use Import to add files here.": "يحتاج متصفح الوسائط إلى تطبيق سطح المكتب أو متصفح يفتح المجلدات (Chrome أو Edge). استخدم الاستيراد لإضافة ملفات هنا.",
+  "The editor opens on a computer. The phone version is coming.": "المحرر يفتح على حاسوب. نسخة الهاتف قادمة.",
   "The live catalog includes focused tools for each desktop workspace.": "يتضمن الفهرس المباشر أدوات مخصصة لكل مساحة عمل على سطح المكتب.",
   "The preset this default came from is not in this project or the preset library here. The default keeps the settings it was saved with.": "الإعداد المسبق الذي جاء منه هذا الافتراضي غير موجود في هذا المشروع ولا في المكتبة هنا، ويحتفظ الافتراضي بالإعدادات التي حُفظ بها.",
   "The server could not start:": "تعذّر تشغيل الخادم:",

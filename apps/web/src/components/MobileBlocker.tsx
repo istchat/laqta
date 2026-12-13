@@ -24,13 +24,11 @@ export function MobileBlocker({ mobile }: { mobile: boolean }) {
   const t = useT();
   return (
     <main className="fixed inset-0 overflow-y-auto bg-[#101114] text-white">
-      <div className="mx-auto flex min-h-full max-w-sm flex-col justify-center px-7 py-10">
-        <img src="/favicon.svg" width={62} height={62} alt="لقطة" />
-        <h1 className="mt-7 text-3xl font-semibold leading-tight tracking-tight">
-          {mobile ? t("Open this editor on a computer") : t("Your browser needs an update")}
-        </h1>
-        <p className="mt-4 text-base leading-6 text-[#bbbfc9]">
-          {t("Editing needs a desktop browser. Open this page on a computer.")}
+      <div className="mx-auto flex min-h-full max-w-sm items-center justify-center px-8 py-10">
+        <p className="text-center text-sm leading-6 text-[#bbbfc9]">
+          {mobile
+            ? t("The editor opens on a computer. The phone version is coming.")
+            : t("Your browser needs an update.")}
         </p>
       </div>
     </main>
