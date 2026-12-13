@@ -1,5 +1,6 @@
 import type { Project } from "@openreel/core";
 import { getTrackBadge } from "../components/editor/timeline/track-badge";
+import { translateNow } from "@openreel/i18n/translate";
 
 /** The source described by the Text card is also the source opened for captions. */
 export function resolveCaptionSource(
@@ -18,7 +19,7 @@ export function resolveCaptionSource(
   if (selectedClip) return {
     clipIds: [selectedClip.id], sourceTrackId: undefined,
     sourceLabel: media.get(selectedClip.mediaId)!.name,
-    summary: `From selected clip · ${media.get(selectedClip.mediaId)!.name}`,
+    summary: translateNow("From selected clip · {name}", { name: media.get(selectedClip.mediaId)!.name }),
   };
 
   const dialogue = project.timeline.tracks.find(track =>
@@ -28,7 +29,9 @@ export function resolveCaptionSource(
       .sort((a, b) => a.startTime - b.startTime).map(clip => clip.id);
     const badge = getTrackBadge(project.timeline.tracks, dialogue.id);
     return { clipIds, sourceTrackId: dialogue.id, sourceLabel: dialogue.name,
-      summary: `From dialogue${badge ? ` on ${badge}` : ""} · ${clipIds.length} ${clipIds.length === 1 ? "clip" : "clips"}` };
+      summary: badge
+        ? translateNow("From dialogue on {badge} · {count} clips", { badge, count: clipIds.length })
+        : translateNow("From dialogue · {count} clips", { count: clipIds.length }) };
   }
 
   const fallback = clips.find(clip => eligible(clip.mediaId));

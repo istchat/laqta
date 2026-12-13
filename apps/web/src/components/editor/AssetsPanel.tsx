@@ -61,6 +61,7 @@ import { MediaListView } from "./project-panel/MediaListView";
 import { SequencesSection } from "./project-panel/SequencesSection";
 import { MediaGridView } from "./project-panel/MediaGridView";
 import { LabelChip, MediaItemContextMenu, MediaOrganizeItems } from "./project-panel/ProjectPanelMenus";
+import { usePhoneEditor } from "../../hooks/usePhoneEditor";
 import { ProjectPanelBar, ProjectPanelDialogs, useMediaSelectionCount } from "./project-panel/ProjectPanelBar";
 import { writeMediaDrag } from "./project-panel/dnd";
 import { Scissors } from "@/icons/lucide-compat";
@@ -315,6 +316,7 @@ const MediaThumbnail: React.FC<{
   onRetryKieAI,
 }) => {
   const t = useT();
+  const phone = usePhoneEditor();
   const [isHovered, setIsHovered] = useState(false);
   const audioPeaks = useMediaAudioPeaks(item, viewMode !== "list");
   const thumbnailState = useThumbnailState(item);
@@ -657,7 +659,7 @@ const MediaThumbnail: React.FC<{
             </>
           )}
           {item.metadata.stockSource && <DropdownMenuItem onSelect={copyCredits}>{t("Copy credits")}</DropdownMenuItem>}
-          <MediaOrganizeItems item={item} kind="dropdown" />
+          {!phone && <MediaOrganizeItems item={item} kind="dropdown" />}
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={onDelete}><Trash2 size={14} />{t("Delete")}</DropdownMenuItem>
         </DropdownMenuContent>
