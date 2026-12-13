@@ -26,6 +26,8 @@ export function usePhonePinchZoom(
   target: React.RefObject<HTMLElement | null>,
   enabled: boolean,
 ): void {
+  const pendingZoomRef = useRef<number | null>(null);
+  const zoomFrameRef = useRef<number | null>(null);
   const pinchRef = useRef<{
     distance: number;
     pixelsPerSecond: number;
@@ -88,8 +90,18 @@ export function usePhonePinchZoom(
         ZOOM_PRESETS.MAX,
         Math.max(ZOOM_PRESETS.MIN, pinch.pixelsPerSecond * ratio),
       );
-      const { setZoom } = useTimelineStore.getState();
-      setZoom(next);
+      // One zoom commit per frame: a 50-event gesture was 50 full project
+      // renders, which is what made pinch cost as much as a drag used to.
+      pendingZoomRef.current = next;
+      if (zoomFrameRef.current === null) {
+        zoomFrameRef.current = requestAnimationFrame(() => {
+          zoomFrameRef.current = null;
+          const zoom = pendingZoomRef.current;
+          if (zoom === null) return;
+          pendingZoomRef.current = null;
+          useTimelineStore.getState().setZoom(zoom);
+        });
+      }
       // Keep the moment under the fingers in place: the time at the midpoint
       // before the zoom stays at the midpoint after it.
       const timeAtMid = (pinch.scrollLeft + pinch.midX) / pinch.pixelsPerSecond;
@@ -104,6 +116,7 @@ export function usePhonePinchZoom(
     attach();
     return () => {
       if (retry !== null) cancelAnimationFrame(retry);
+      if (zoomFrameRef.current !== null) cancelAnimationFrame(zoomFrameRef.current);
       if (!element) return;
       element.removeEventListener("touchstart", onTouchStart);
       element.removeEventListener("touchmove", onTouchMove);
