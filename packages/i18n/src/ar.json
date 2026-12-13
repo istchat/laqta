@@ -922,7 +922,7 @@
   "Start your project": "ابدأ مشروعك",
   "Status": "الحالة",
   "Step": "خطوة",
-  "Stock": "المكتبة",
+  "Stock": "وسائط مجانية",
   "Stop": "إيقاف",
   "Stop AI edit": "إيقاف تعديل الذكاء الاصطناعي",
   "Stop speaking": "إيقاف النطق",
@@ -1239,5 +1239,6 @@
   "This image source is unavailable.": "مصدر هذه الصورة غير متاح.",
   "The image source did not return an image.": "مصدر الصورة لم يُرجع صورة.",
   "This image exceeds the 40 MB limit. Choose another one.": "حجم هذه الصورة يتجاوز 40 ميجابايت. اختر صورة أخرى.",
-  "The image download was empty. Try again.": "تنزيل الصورة كان فارغًا. حاول مرة أخرى."
+  "The image download was empty. Try again.": "تنزيل الصورة كان فارغًا. حاول مرة أخرى.",
+  "Free media": "وسائط مجانية"
 }
