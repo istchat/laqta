@@ -96,8 +96,12 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   // On a phone the default 760MB model is a long first-run download before the
   // first caption appears, so the phone starts on the fast model and the large
   // one stays an explicit choice.
+  // The phone check is a hook, so it has to run on every render; only the
+  // initial value is lazy. Calling it inside the initializer would break the
+  // hook order on the next render.
+  const phoneEditor = usePhoneEditor();
   const [selectedModel, setSelectedModel] = useState<WhisperModelKey>(() =>
-    usePhoneEditor() ? "fast" : DEFAULT_WHISPER_MODEL,
+    phoneEditor ? "fast" : DEFAULT_WHISPER_MODEL,
   );
   const [modelBackends, setModelBackends] = useState<
     Partial<Record<WhisperModelKey, "webgpu" | "wasm">>
