@@ -49,3 +49,7 @@
   .mobile-export-advanced .export-device-estimate button { min-width: 44px; min-height: 44px; max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; }
 }
 @media (max-height:500px) { .mobile-editor-sheet.mobile-export-sheet { --mobile-sheet-top: 52px; } }
+
+/* 44px tap targets for export segmented controls */
+.mobile-export-segmented { height: 44px; }
+.mobile-export-segmented > button { height: 40px; min-height: 40px; }

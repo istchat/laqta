@@ -57,3 +57,7 @@
 .mobile-caption-sheet[data-platform="android"] .mobile-caption-toggle [role="switch"] > span { top: 50%; left: 4px; width: 16px; height: 16px; background: #6f737c; transform: translateY(-50%); box-shadow: none; }
 .mobile-caption-sheet[data-platform="android"] .mobile-caption-toggle [role="switch"][data-state="checked"] > span { left: auto; right: 2px; width: 24px; height: 24px; background: #062a1d; }
 @media (max-height:500px) { .mobile-editor-sheet.mobile-caption-sheet { top: 52px; } }
+
+/* 44px tap targets for caption mode controls */
+.mobile-caption-modes { height: 44px; }
+.mobile-caption-modes > button { min-height: 40px; }
