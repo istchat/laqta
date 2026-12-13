@@ -89,7 +89,7 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
           </div>
           <Select value={selectedLanguage} onValueChange={setSelectedLanguage} disabled={isTranscribing || isAdding}>
             <SelectTrigger aria-label={t("Caption language")} className="h-7 w-[132px] min-w-0 rounded-[7px] border-border bg-bg-1 px-2.5 text-[12px] font-medium text-fg-2"><SelectValue/></SelectTrigger>
-            <SelectContent>{WHISPER_LANGUAGES.map(language => <SelectItem key={language.code} value={language.code}>{language.name}</SelectItem>)}</SelectContent>
+            <SelectContent>{WHISPER_LANGUAGES.map(language => <SelectItem key={language.code} value={language.code}>{t(language.name)}</SelectItem>)}</SelectContent>
           </Select>
         </div>
         <div className="space-y-1.5">
