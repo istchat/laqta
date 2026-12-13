@@ -18,7 +18,7 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
     : t("Transcribe Selected Clip");
   const { workerState, isTranscribing, isAdding, mutationBlocked, progress, progressMessage, selectedLanguage, setSelectedLanguage,
     selectedStyle, setSelectedStyle, selectedModel, handleModelChange, handlePrepareModel, handleTranscribe,
-    handleAddToTimeline, modelStatus, segments, error, noSpeech, dismissNoSpeech, canTranscribe } = controls;
+    handleAddToTimeline, modelStatus, segments, error, noSpeech, dismissNoSpeech, languageMismatch, dismissLanguageMismatch, acceptMismatchedTranscript, canTranscribe } = controls;
   const [modelOpen, setModelOpen] = useState(false);
   const modelExpanded = modelOpen || workerState === "loading";
   const [segmentPage, setSegmentPage] = useState(1);
@@ -114,6 +114,16 @@ export function AutoCaptionControlsPanel({ controls }: { controls: AutoCaptionCo
           <span className="font-normal text-[10px] text-red-400">
             {error}
           </span>
+        </Card>
+      )}
+
+      {languageMismatch && !isTranscribing && (
+        <Card className="min-w-0 rounded-[7px] shadow-none text-fg p-2 space-y-2 border border-border bg-bg-2" role="status">
+          <span className="font-normal text-[10px] text-fg-2">{t("This clip does not sound like Arabic speech. Pick another spoken language, or add the transcript anyway.")}</span>
+          <div className="flex items-center gap-2">
+            <Button onClick={dismissLanguageMismatch} type="button" className="h-7 flex-1 text-[12px] border border-border bg-bg-2 text-fg-2 hover:bg-bg-3">{t("Try another language")}</Button>
+            <Button onClick={acceptMismatchedTranscript} type="button" className="h-7 flex-1 text-[12px] border border-border bg-bg-2 text-fg-2 hover:bg-bg-3">{t("Add anyway")}</Button>
+          </div>
         </Card>
       )}
 

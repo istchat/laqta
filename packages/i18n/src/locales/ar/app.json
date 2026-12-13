@@ -319,5 +319,8 @@
   "Downloaded and cached · {backend}": "منزَّل ومحفوظ · {backend}",
   "Downloading model…": "جارٍ تنزيل النموذج…",
   "{count} single-line caption clips added": "أُضيف {count} مقطع ترجمة بسطر واحد",
-  "Could not add captions.": "تعذّرت إضافة الترجمات."
+  "Could not add captions.": "تعذّرت إضافة الترجمات.",
+  "This clip does not sound like Arabic speech. Pick another spoken language, or add the transcript anyway.": "لا يبدو هذا المقطع كلامًا عربيًا. اختر لغة نطق أخرى، أو أضف النص كما هو.",
+  "Try another language": "جرّب لغة أخرى",
+  "Add anyway": "أضف كما هو"
 }

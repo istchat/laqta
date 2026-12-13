@@ -110,6 +110,9 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
   const [error, setError] = useState<string | null>(null);
   // A clip with no speech is an outcome, not a failure: it gets its own surface.
   const [noSpeech, setNoSpeech] = useState(false);
+  // The decoder happily returns English-ish tokens for Arabic audio; catch that
+  // instead of offering it as a caption.
+  const [languageMismatch, setLanguageMismatch] = useState<CaptionTranscriptSegment[] | null>(null);
 
   const selectedItems = useUIStore((state) => state.selectedItems);
   const resolvedClipId =
@@ -358,6 +361,7 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     ownerRef.current = owner;
     setError(null);
     setNoSpeech(false);
+    setLanguageMismatch(null);
     setSegments([]);
     setIsTranscribing(true);
     setProgress(0);
@@ -466,6 +470,11 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
         return;
       }
       ownerRef.current = owner;
+      if (selectedLanguage === "ar" && !allSegments.some((segment) => /[\u0600-\u06FF]/.test(segment.text))) {
+        setProgressMessage("");
+        setLanguageMismatch(allSegments);
+        return;
+      }
       setSegments(allSegments);
       setProgressMessage(translateNow("Captions are ready to add"));
     } catch (reason) {
@@ -539,7 +548,16 @@ export function useAutoCaptions({ clipId, clipIds, sourceTrackId, sourceLabel, m
     setSelectedLanguage: (value: string) => { if (!busyRef.current) { setSelectedLanguage(value); onLanguageChange?.(value); } },
     selectedStyle, setSelectedStyle: (value: string) => { if (!busyRef.current) { setSelectedStyle(value); onStyleChange?.(value); } },
     selectedModel, handleModelChange, handlePrepareModel, handleTranscribe, handleAddToTimeline,
-    modelStatus, segments, error, noSpeech, dismissNoSpeech: () => setNoSpeech(false), canTranscribe, referenceTextStyle, referenceStyles, highlightWords, setHighlightWords, removeFillers, setRemoveFillers, cancel,
+    modelStatus, segments, error, noSpeech, dismissNoSpeech: () => setNoSpeech(false),
+    languageMismatch: languageMismatch !== null,
+    dismissLanguageMismatch: () => setLanguageMismatch(null),
+    acceptMismatchedTranscript: () => {
+      if (!languageMismatch) return;
+      setSegments(languageMismatch);
+      setLanguageMismatch(null);
+      setProgressMessage(translateNow("Captions are ready to add"));
+    },
+    canTranscribe, referenceTextStyle, referenceStyles, highlightWords, setHighlightWords, removeFillers, setRemoveFillers, cancel,
     sourceCount: sources.length,
     sourceName: ownerRef.current
       ? ownerRef.current.sourceLabel ?? (ownerRef.current.sources.length === 1 ? ownerRef.current.sources[0].media.name : `${ownerRef.current.sources.length} audio clips`)

@@ -33,6 +33,7 @@ import {
   type LowerThirdPresetId,
 } from "../../services/lower-third-presets";
 import { useT } from "@openreel/i18n/react";
+import { languageStore } from "@openreel/i18n";
 import { translateNow } from "@openreel/i18n/translate";
 
 const TranscriptPanel = lazy(() => import("./TranscriptPanel").then((m) => ({ default: m.TranscriptPanel })));
@@ -100,7 +101,8 @@ export function WorkspaceTextPanel({
   const mobileCaptionsOpen = useEditorWorkspaceStore(s => s.mobileCaptionsOpen);
   const [captionMounted, setCaptionMounted] = useState(tab === "captions" || mobileCaptionsOpen);
   useEffect(() => { if (tab === "captions" || mobileCaptionsOpen) setCaptionMounted(true); }, [tab, mobileCaptionsOpen]);
-  const [language, setLanguage] = useState("en");
+  // An Arabic app almost always edits Arabic speech; the picker still covers the rest.
+  const [language, setLanguage] = useState(() => (languageStore.getLocale() === "ar" ? "ar" : "en"));
   const [captionStyle, setCaptionStyle] = useState("pop-words");
   const [addingLowerThird, setAddingLowerThird] = useState(false);
   const projectId = useProjectStore((s) => s.project.id);
