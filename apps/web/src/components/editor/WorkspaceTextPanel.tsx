@@ -186,20 +186,26 @@ export function WorkspaceTextPanel({
                 {(showAll
                   ? [...referenceTitles, ...presets]
                   : referenceTitles
-                ).map((preset) => (
+                ).map((preset) => {
+                  // The card previews the style, not the English words: an Arabic
+                  // editor shows Arabic sample text and inserts it.
+                  const label = translateNow(preset.name);
+                  const sample = translateNow(preset.text);
+                  return (
                   <Button
                     key={preset.name}
-                    aria-label={preset.name}
-                    aria-pressed={selectedText?.text === preset.text}
+                    aria-label={label}
+                    aria-pressed={selectedText?.text === sample}
                     variant="outline"
                     onClick={() => {
-                      void add(preset.text, preset.style);
+                      void add(sample, preset.style);
                     }}
                     className={`workspace-title-preset preset-${preset.name.toLowerCase().replaceAll(" ", "-")}`}
                   >
-                    <TitlePresetCard preset={preset} />
+                    <TitlePresetCard preset={{ ...preset, text: sample }} />
                   </Button>
-                ))}
+                  );
+                })}
               </div>
               <div className="workspace-library-label">
                 <span>{t("LOWER THIRDS")}</span>
